@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P.F. Strawson - On Referring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;600;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --gold: #f5a623;
+            --teal: #0f3460;
+            --light: #e8e8e8;
+            --purple: #6c5ce7;
+            --green: #00b894;
+            --orange: #e17055;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans Bengali', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: var(--light);
+            line-height: 2;
+            overflow-x: hidden;
+        }
+        .particles {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0; overflow: hidden;
+        }
+        .particle {
+            position: absolute; width: 6px; height: 6px;
+            background: var(--gold); border-radius: 50%; opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            25% { transform: translateY(-100px) translateX(50px); opacity: 0.6; }
+            50% { transform: translateY(-50px) translateX(-30px); opacity: 0.4; }
+            75% { transform: translateY(-150px) translateX(20px); opacity: 0.5; }
+        }
+        .hero {
+            position: relative; z-index: 1; text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(180deg, rgba(26,26,46,0.9) 0%, rgba(22,33,62,0.7) 100%);
+            border-bottom: 3px solid var(--gold);
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900;
+            color: var(--gold); text-shadow: 0 0 30px rgba(245,166,35,0.3);
+            animation: glow 3s ease-in-out infinite alternate; margin-bottom: 10px;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(245,166,35,0.3); }
+            to { text-shadow: 0 0 40px rgba(245,166,35,0.6), 0 0 60px rgba(245,166,35,0.2); }
+        }
+        .hero .subtitle { font-size: 1.8rem; color: var(--accent); margin-bottom: 15px; }
+        .hero .author { font-size: 1.3rem; color: var(--light); opacity: 0.8; }
+        .hero .year {
+            display: inline-block; background: var(--accent); color: white;
+            padding: 5px 20px; border-radius: 25px; margin-top: 15px; font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; position: relative; z-index: 1; }
+        .section {
+            background: linear-gradient(145deg, rgba(22,33,62,0.9), rgba(26,26,46,0.95));
+            border-radius: 20px; padding: 40px; margin-bottom: 40px;
+            border: 1px solid rgba(245,166,35,0.2);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            position: relative; overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .section:hover { transform: translateY(-5px); box-shadow: 0 15px 50px rgba(233,69,96,0.15); }
+        .section::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 5px; height: 100%;
+            background: linear-gradient(180deg, var(--gold), var(--accent));
+        }
+        .section-number {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, var(--gold), var(--accent));
+            border-radius: 50%; font-size: 1.5rem; font-weight: 900; color: white;
+            margin-bottom: 15px; box-shadow: 0 4px 15px rgba(233,69,96,0.4);
+        }
+        .section h2 {
+            font-size: 2rem; color: var(--gold); margin-bottom: 20px;
+            border-bottom: 2px solid rgba(245,166,35,0.3); padding-bottom: 10px;
+        }
+        .section h3 {
+            font-size: 1.5rem; color: var(--accent); margin: 25px 0 15px;
+            padding-left: 15px; border-left: 4px solid var(--accent);
+        }
+        .section p { font-size: 1.15rem; text-align: justify; margin-bottom: 15px; color: #d0d0d0; }
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(233,69,96,0.15), rgba(108,92,231,0.15));
+            border: 1px solid rgba(233,69,96,0.3); border-radius: 15px;
+            padding: 25px; margin: 20px 0; position: relative; overflow: hidden;
+        }
+        .highlight-box::after {
+            content: '💡'; position: absolute; top: 10px; right: 15px;
+            font-size: 1.5rem; opacity: 0.5;
+        }
+        .highlight-box.gold {
+            background: linear-gradient(135deg, rgba(245,166,35,0.15), rgba(0,184,148,0.15));
+            border-color: rgba(245,166,35,0.3);
+        }
+        .highlight-box.gold::after { content: '⭐'; }
+        .highlight-box.teal {
+            background: linear-gradient(135deg, rgba(15,52,96,0.5), rgba(0,184,148,0.15));
+            border-color: rgba(0,184,148,0.3);
+        }
+        .highlight-box.teal::after { content: '🔑'; }
+        .highlight-box.purple {
+            background: linear-gradient(135deg, rgba(108,92,231,0.15), rgba(253,121,168,0.15));
+            border-color: rgba(108,92,231,0.3);
+        }
+        .highlight-box.purple::after { content: '⚡'; }
+        .example {
+            background: linear-gradient(145deg, rgba(254,249,231,0.1), rgba(254,249,231,0.05));
+            border-radius: 15px; padding: 20px 25px; margin: 15px 0;
+            border-left: 5px solid var(--green); position: relative;
+        }
+        .example::before {
+            content: 'উদাহরণ'; position: absolute; top: -12px; left: 20px;
+            background: var(--green); color: white; padding: 2px 15px;
+            border-radius: 12px; font-size: 0.9rem; font-weight: 600;
+        }
+        .example p { margin-top: 10px; font-style: italic; color: #c8c8c8; }
+        .comparison {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 25px 0;
+        }
+        .comparison-card {
+            background: rgba(255,255,255,0.05); border-radius: 15px;
+            padding: 25px; border: 2px solid; transition: all 0.3s ease;
+        }
+        .comparison-card:hover { transform: scale(1.02); }
+        .comparison-card.russell { border-color: var(--accent); }
+        .comparison-card.strawson { border-color: var(--green); }
+        .comparison-card h4 { font-size: 1.3rem; margin-bottom: 15px; text-align: center; }
+        .comparison-card.russell h4 { color: var(--accent); }
+        .comparison-card.strawson h4 { color: var(--green); }
+        .diagram {
+            background: rgba(0,0,0,0.3); border-radius: 20px;
+            padding: 30px; margin: 25px 0; text-align: center;
+            border: 2px dashed rgba(245,166,35,0.3);
+        }
+        .diagram-title { color: var(--gold); font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; }
+        .flow-diagram { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .flow-box {
+            background: linear-gradient(135deg, var(--teal), var(--secondary));
+            border: 2px solid var(--gold); border-radius: 15px;
+            padding: 15px 30px; min-width: 250px; font-weight: 600; color: var(--light);
+            position: relative; animation: fadeInUp 0.8s ease forwards; opacity: 0;
+        }
+        .flow-box:nth-child(1) { animation-delay: 0.1s; }
+        .flow-box:nth-child(3) { animation-delay: 0.3s; }
+        .flow-box:nth-child(5) { animation-delay: 0.5s; }
+        .flow-box:nth-child(7) { animation-delay: 0.7s; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .arrow { font-size: 1.5rem; color: var(--gold); animation: bounce 1.5s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+        .venn-container {
+            display: flex; justify-content: center; align-items: center;
+            gap: -20px; margin: 20px 0; position: relative;
+        }
+        .venn-circle {
+            width: 180px; height: 180px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 1rem; text-align: center;
+            padding: 20px; border: 3px solid; transition: all 0.3s ease;
+        }
+        .venn-circle:hover { transform: scale(1.1); }
+        .venn-meaning {
+            background: rgba(108,92,231,0.3); border-color: var(--purple); color: #d4c4ff;
+            margin-right: -40px; z-index: 1;
+        }
+        .venn-mentioning {
+            background: rgba(233,69,96,0.3); border-color: var(--accent); color: #ffcdd2;
+            margin-left: -40px; z-index: 2;
+        }
+        .timeline { position: relative; padding-left: 40px; margin: 25px 0; }
+        .timeline::before {
+            content: ''; position: absolute; left: 15px; top: 0; bottom: 0;
+            width: 3px; background: linear-gradient(180deg, var(--gold), var(--accent), var(--purple));
+            border-radius: 3px;
+        }
+        .timeline-item {
+            position: relative; margin-bottom: 25px; padding: 15px 20px;
+            background: rgba(255,255,255,0.05); border-radius: 10px;
+            animation: slideIn 0.6s ease forwards; opacity: 0;
+        }
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -33px; top: 20px;
+            width: 15px; height: 15px; background: var(--gold); border-radius: 50%;
+            border: 3px solid var(--primary); box-shadow: 0 0 10px var(--gold);
+        }
+        .term {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), var(--purple));
+            color: white; padding: 3px 12px; border-radius: 8px;
+            font-weight: 600; margin: 2px; transition: all 0.3s ease;
+        }
+        .term:hover { transform: scale(1.1); box-shadow: 0 4px 15px rgba(233,69,96,0.4); }
+        .quote {
+            background: linear-gradient(135deg, rgba(245,166,35,0.1), rgba(108,92,231,0.1));
+            border-left: 5px solid var(--gold); padding: 20px 25px; margin: 20px 0;
+            font-style: italic; font-size: 1.1rem; color: #e0e0e0;
+            border-radius: 0 15px 15px 0; position: relative;
+        }
+        .quote::before {
+            content: '"'; font-size: 3rem; color: var(--gold);
+            position: absolute; top: -10px; left: 10px; opacity: 0.5;
+        }
+        .summary {
+            background: linear-gradient(145deg, rgba(0,184,148,0.15), rgba(108,92,231,0.15));
+            border: 2px solid var(--green); border-radius: 20px;
+            padding: 30px; margin: 30px 0; position: relative;
+        }
+        .summary::before {
+            content: '📋 সারসংক্ষেপ'; position: absolute; top: -15px; left: 30px;
+            background: var(--green); color: white; padding: 5px 20px;
+            border-radius: 15px; font-weight: 700; font-size: 1.1rem;
+        }
+        .footer {
+            text-align: center; padding: 50px 20px;
+            background: linear-gradient(180deg, transparent, rgba(26,26,46,0.9));
+            border-top: 3px solid var(--gold); margin-top: 50px;
+        }
+        .footer h2 { color: var(--gold); font-size: 2rem; margin-bottom: 15px; }
+        .footer .author-name { font-size: 1.8rem; color: var(--accent); font-weight: 700; margin: 10px 0; }
+        .footer .dept { font-size: 1.3rem; color: var(--light); opacity: 0.8; }
+        .footer .uni { font-size: 1.5rem; color: var(--green); font-weight: 600; margin-top: 10px; }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .comparison { grid-template-columns: 1fr; }
+            .section { padding: 25px; }
+            .venn-circle { width: 140px; height: 140px; font-size: 0.85rem; }
+        }
+        .scroll-reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+        .toc {
+            background: rgba(255,255,255,0.05); border-radius: 20px;
+            padding: 30px; margin-bottom: 40px;
+            border: 2px solid rgba(245,166,35,0.2);
+        }
+        .toc h3 { color: var(--gold); text-align: center; margin-bottom: 20px; font-size: 1.5rem; }
+        .toc ul {
+            list-style: none; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px;
+        }
+        .toc li {
+            background: rgba(255,255,255,0.05); padding: 10px 15px;
+            border-radius: 10px; border-left: 3px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+        .toc li:hover { background: rgba(233,69,96,0.1); transform: translateX(5px); }
+        .toc a { color: var(--light); text-decoration: none; font-size: 1.05rem; }
+        .toc a:hover { color: var(--gold); }
+        ul.bullet-list { list-style: none; padding-left: 0; }
+        ul.bullet-list li {
+            padding: 10px 15px 10px 40px; margin: 8px 0;
+            background: rgba(255,255,255,0.03); border-radius: 10px;
+            position: relative; transition: all 0.3s ease;
+        }
+        ul.bullet-list li:hover { background: rgba(245,166,35,0.1); transform: translateX(10px); }
+        ul.bullet-list li::before {
+            content: '▸'; position: absolute; left: 15px; color: var(--gold); font-weight: bold;
+        }
+        .russell-analysis {
+            display: flex; flex-wrap: wrap; gap: 15px;
+            justify-content: center; margin: 20px 0;
+        }
+        .russell-step {
+            background: linear-gradient(135deg, var(--teal), var(--secondary));
+            border: 2px solid var(--accent); border-radius: 15px;
+            padding: 20px; min-width: 200px; text-align: center; flex: 1;
+            transition: all 0.3s ease;
+        }
+        .russell-step:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(233,69,96,0.3); }
+        .russell-step .step-num {
+            display: inline-block; width: 30px; height: 30px;
+            background: var(--accent); border-radius: 50%;
+            line-height: 30px; font-weight: 700; margin-bottom: 10px;
+        }
+        .distinction-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 15px; margin: 20px 0;
+        }
+        .distinction-card {
+            background: rgba(255,255,255,0.05); border-radius: 15px;
+            padding: 20px; text-align: center; border: 2px solid;
+            transition: all 0.3s ease;
+        }
+        .distinction-card:hover { transform: scale(1.05); }
+        .distinction-card.type-a { border-color: var(--purple); }
+        .distinction-card.type-b { border-color: var(--green); }
+        .distinction-card.type-c { border-color: var(--gold); }
+        .distinction-card h4 { margin-bottom: 10px; font-size: 1.1rem; }
+        .distinction-card.type-a h4 { color: var(--purple); }
+        .distinction-card.type-b h4 { color: var(--green); }
+        .distinction-card.type-c h4 { color: var(--gold); }
+        .expression-types {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px; margin: 20px 0;
+        }
+        .expr-card {
+            background: linear-gradient(145deg, rgba(22,33,62,0.8), rgba(26,26,46,0.9));
+            border-radius: 15px; padding: 20px; text-align: center;
+            border: 2px solid var(--teal); transition: all 0.3s ease;
+        }
+        .expr-card:hover { border-color: var(--gold); transform: translateY(-5px); }
+        .expr-card .icon { font-size: 2.5rem; margin-bottom: 10px; }
+        .expr-card h4 { color: var(--gold); margin-bottom: 10px; }
+        .expr-card p { font-size: 0.95rem; color: #b0b0b0; }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="hero">
+        <h1>On Referring</h1>
+        <div class="subtitle">নির্দেশনার তত্ত্ব: রাসেল বনাম স্ট্রসন</div>
+        <div class="author">P.F. Strawson (পিটার ফ্রেডরিক স্ট্রসন)</div>
+        <div class="year">১৯৫০</div>
+    </div>
+    <div class="container">
+        <div class="toc scroll-reveal">
+            <h3>📚 বিষয়বস্তু</h3>
+            <ul>
+                <li><a href="#sec1">১. ভূমিকা: সমস্যাটি কী?</a></li>
+                <li><a href="#sec2">২. রাসেলের তত্ত্ব (Theory of Descriptions)</a></li>
+                <li><a href="#sec3">৩. স্ট্রসনের তিনটি মৌলিক পার্থক্য</a></li>
+                <li><a href="#sec4">৪. অর্থ বনাম নির্দেশনা (Meaning vs. Mentioning)</a></li>
+                <li><a href="#sec5">৫. সত্য-মিথ্যার প্রশ্ন কখনো উঠে না</a></li>
+                <li><a href="#sec6">৬. নির্দেশনার নিয়ম (Rules of Referring)</a></li>
+                <li><a href="#sec7">৭. বিভিন্ন ধরনের নির্দেশক</a></li>
+                <li><a href="#sec8">৮. অনির্দিষ্ট নির্দেশনা ও চিহ্নিতকরণ</a></li>
+                <li><a href="#sec9">৯. সারসংক্ষেপ ও তুলনা</a></li>
+            </ul>
+        </div>
+
+        <div class="section scroll-reveal" id="sec1">
+            <div class="section-number">১</div>
+            <h2>ভূমিকা: সমস্যাটি কী?</h2>
+            <p>স্ট্রসনের <strong>"On Referring"</strong> (১৯৫০) ভাষাবিদ্যা ও যুক্তিবিদ্যার ইতিহাসে একটি বিপ্লবী রচনা। এটি বারট্রান্ড রাসেলের বিখ্যাত <strong>Theory of Descriptions</strong> (বিবরণের তত্ত্ব)-এর সরাসরি প্রত্যুত্তর।</p>
+            <div class="highlight-box gold">
+                <h3 style="border:none; padding:0; margin:0 0 10px 0; color: var(--gold);">🎯 মূল সমস্যা</h3>
+                <p>যদি কেউ বলে — <strong>"ফ্রান্সের রাজা জ্ঞানী"</strong> — কিন্তু বর্তমানে ফ্রান্সের কোনো রাজা নেই, তবে এই বাক্যটি কীভাবে অর্থবহ (significant) হতে পারে?</p>
+            </div>
+            <p>রাসেল এই সমস্যার সমাধান দিয়েছিলেন একটি যুক্তিগত বিশ্লেষণের মাধ্যমে। কিন্তু স্ট্রসন বলেন — <strong>রাসেল ভুল পথে গেছেন!</strong> সমস্যাটি যুক্তির নয়, ভাষার <strong>ব্যবহারের (use)</strong>।</p>
+            <div class="example">
+                <p><strong>"ফ্রান্সের রাজা জ্ঞানী"</strong> — এই বাক্যটি বর্তমানে বললে কী হয়?</p>
+                <p>রাসেল বলেন: এটি মিথ্যা (false)।<br>
+                স্ট্রসন বলেন: এটি না সত্য, না মিথ্যা — কারণ <strong>সত্য-মিথ্যার প্রশ্নই ওঠে না (truth-value gap)</strong>।</p>
+            </div>
+            <div class="diagram">
+                <div class="diagram-title">🎭 দুটি দর্শনের ভিন্ন পথ</div>
+                <div class="flow-diagram">
+                    <div class="flow-box">"ফ্রান্সের রাজা জ্ঞানী"</div>
+                    <div class="arrow">⬇</div>
+                    <div class="flow-box" style="border-color: var(--accent);">রাসেল: বিশ্লেষণ করো → অস্তিত্বের দাবি → মিথ্যা</div>
+                    <div class="arrow">VS</div>
+                    <div class="flow-box" style="border-color: var(--green);">স্ট্রসন: ব্যবহার দেখো → নির্দেশনা ব্যর্থ → প্রশ্নোত্তরহীন</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section scroll-reveal" id="sec2">
+            <div class="section-number">২</div>
+    <h2>রাসেলের তত্ত্ব (Theory of Descriptions)</h2>
+            <p>রাসেলের বিশ্লেষণ অনুযায়ী, <strong>"The king of France is wise"</strong> বাক্যটি আসলে তিনটি প্রস্তাবের (proposition) সমষ্টি:</p>
+            <div class="russell-analysis">
+                <div class="russell-step">
+                    <div class="step-num">১</div>
+                    <p>ফ্রান্সের কমপক্ষে একজন রাজা আছে<br><br><em>∃x (King(x, France))</em></p>
+                </div>
+                <div class="russell-step">
+                    <div class="step-num">২</div>
+                    <p>ফ্রান্সের একের বেশি রাজা নেই<br><br><em>∀x∀y (King(x,France) ∧ King(y,France) → x=y)</em></p>
+                </div>
+                <div class="russell-step">
+                    <div class="step-num">৩</div>
+                    <p>যে কেউ ফ্রান্সের রাজা, সে জ্ঞানী<br><br><em>∀x (King(x,France) → Wise(x))</em></p>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <h3 style="border:none; padding:0; margin:0 0 10px 0;">⚠️ রাসেলের মৌলিক ভুল কী?</h3>
+                <p>রাসেল মনে করেন — বাক্যটির <strong>ব্যাকরণগত রূপ (grammatical form)</strong> এর <strong>যুক্তিগত রূপ (logical form)</strong> থেকে ভিন্ন। তিনি "the king of France"-কে একটি <strong>বিষয় (logical subject)</strong> হিসেবে দেখতে অস্বীকার করেন।</p>
+            </div>
+            <p>রাসেল বলেন — "The king of France" আসলে কোনো বিষয় নয়, এটি একটি <strong>বিবরণ (description)</strong> যা লুকিয়ে অস্তিত্বের দাবি করে।</p>
+            <div class="comparison">
+                <div class="comparison-card russell">
+                    <h4>🔴 রাসেলের মত</h4>
+                    <ul class="bullet-list">
+                        <li>বাক্যটি মিথ্যা (false)</li>
+                        <li>অস্তিত্বের দাবি বাক্যের অংশ</li>
+                        <li>বিবরণ = লুকানো অস্তিত্ববাদী বাক্য</li>
+                        <li>যুক্তিগত বিশ্লেষণই সব</li>
+                        <li>"The so-and-so" কখনোই বিষয় নয়</li>
+                    </ul>
+                </div>
+                <div class="comparison-card strawson">
+                    <h4>🟢 স্ট্রসনের মত</h4>
+                    <ul class="bullet-list">
+                        <li>বাক্যটি না সত্য, না মিথ্যা</li>
+                        <li>অস্তিত্ব নির্দেশিত, দাবি করা হয় না</li>
+                        <li>বিবরণ = নির্দেশনার যন্ত্র</li>
+                        <li>ব্যবহার (use) গুরুত্বপূর্ণ</li>
+                        <li>"The so-and-so" বিষয় হতে পারে</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section scroll-reveal" id="sec3">
+            <div class="section-number">৩</div>
+            <h2>স্ট্রসনের তিনটি মৌলিক পার্থক্য</h2>
+            <p>স্ট্রসনের সবচেয়ে গুরুত্বপূর্ণ অবদান — তিনটি পার্থক্য করা। রাসেল এই পার্থক্যগুলো করতে ব্যর্থ হয়েছেন বলেই ভুল করেছেন।</p>
+            <div class="diagram">
+                <div class="diagram-title">📐 তিন স্তরের পার্থক্য</div>
+                <div class="distinction-grid">
+                    <div class="distinction-card type-a">
+                        <h4>📝 বাক্য (Sentence)</h4>
+                        <p>শব্দের একটি নির্দিষ্ট ক্রম<br><em>"The king of France is wise"</em><br>এটি শুধু <strong>শব্দের সেট</strong></p>
+                    </div>
+                    <div class="distinction-card type-b">
+                        <h4>🎯 বাক্যের ব্যবহার (Use)</h4>
+                        <p>নির্দিষ্ট সময়-স্থানে বাক্যটির অর্থ<br>লুই চৌদ্দের সময় বলা = এক অর্থ<br>লুই পনেরোর সময় = অন্য অর্থ</p>
+                    </div>
+                    <div class="distinction-card type-c">
+                        <h4>🗣️ উচ্চারণ (Utterance)</h4>
+                        <p>একটি নির্দিষ্ট ঘটনা<br>কেউ কোনো একদিন বললেন<br>এটি <strong>শারীরিক ঘটনা</strong></p>
+                    </div>
+                </div>
+            </div>
+            <div class="example">
+                <p><strong>বাক্য:</strong> "The king of France is wise" — একই বাক্য শতাব্দীর পর শতাব্দী ধরে বলা যেতে পারে।</p>
+                <p><strong>ব্যবহার:</strong> ১৭০০ সালে বলা হলে লুই চৌদ্দকে বোঝায়; ১৭৫০ সালে বলা হলে লুই পনেরোকে বোঝায়। একই বাক্য, ভিন্ন ব্যবহার!</p>
+                <p><strong>উচ্চারণ:</strong> দুজন লোক ১৭০০ সালে একই সময়ে এই বাক্যটি বললে — দুটি ভিন্ন উচ্চারণ, কিন্তু একই ব্যবহার।</p>
+            </div>
+            <div class="highlight-box teal">
+                <h3 style="border:none; padding:0; margin:0 0 10px 0; color: var(--green);">🔑 মূল শিক্ষা</h3>
+                <p>বাক্য (sentence) কখনো সত্য বা মিথ্যা হয় না। <strong>বাক্যের ব্যবহার (use)</strong> দিয়েই সত্য বা মিথ্যা প্রকাশ করা হয়। একই বাক্য ভিন্ন সময়ে ভিন্ন ব্যবহারে ভিন্ন সত্য-মান পেতে পারে!</p>
+            </div>
+            <h3>একই পার্থক্য অভিব্যক্তির (Expression) ক্ষেত্রেও</h3>
+            <div class="distinction-grid">
+                <div class="distinction-card type-a">
+                    <h4>🔤 অভিব্যক্তি</h4>
+                    <p>"The king of France"<br>শুধু শব্দের সমষ্টি</p>
+                </div>
+                <div class="distinction-card type-b">
+                    <h4>🎯 অভিব্যক্তির ব্যবহার</h4>
+                    <p>নির্দিষ্ট সময়ে কাকে বোঝায়<br>নির্দেশনার (referring) কাজ</p>
+                </div>
+                <div class="distinction-card type-c">
+                    <h4>🗣️ অভিব্যক্তির উচ্চারণ</h4>
+                    <p>কেউ কোনো একদিন বললেন<br>শারীরিক শব্দ-উৎপাদন</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section scroll-reveal" id="sec4">
+            <div class="section-number">৪</div>
+            <h2>অর্থ বনাম নির্দেশনা (Meaning vs. Mentioning)</h2>
+            <p>স্ট্রসনের সবচেয়ে গুরুত্বপূর্ণ তর্ক — <strong>অর্থ (meaning)</strong> এবং <strong>নির্দেশনা (mentioning/referring)</strong> এক নয়।</p>
+            <div class="diagram">
+                <div class="diagram-title">🔄 অর্থ vs নির্দেশনা</div>
+                <div class="venn-container">
+                    <div class="venn-circle venn-meaning">
+                        অর্থ<br>(Meaning)<br><br><small style="font-weight:400;">নিয়ম, অভ্যাস,<br>প্রথা (conventions)</small>
+                    </div>
+                    <div class="venn-circle venn-mentioning">
+                        নির্দেশনা<br>(Mentioning)<br><br><small style="font-weight:400;">নির্দিষ্ট ব্যবহারে<br>কোনো কিছুকে বোঝানো</small>
+                    </div>
+                </div>
+                <p style="margin-top:20px; color: var(--gold);">দুটি বৃত্তের ছেদভাগ = অর্থ নির্দেশনাকে সহায়তা করে, কিন্তু অর্থ নির্দেশনা নয়!</p>
+            </div>
+            <div class="highlight-box purple">
+                <h3 style="border:none; padding:0; margin:0 0 10px 0; color: var(--purple);">⚡ স্ট্রসনের মাস্টার-আর্গুমেন্ট</h3>
+                <p>রাসেল ভেবেছিলেন — যদি "The king of France" কোনো কিছুকে নির্দেশ করে, তবে তার অর্থ হলো সেই বস্তুটি। কিন্তু এটি ভুল!</p>
+                <p style="margin-top:10px;"><strong>কারণ:</strong> "The king of France"-এর অর্থ বলতে গেলে আমি কোনো বস্তু বের করে দেখাতে পারি না। আমি শুধু <strong>ব্যবহারের নিয়ম</strong> ব্যাখ্যা করতে পারি।</p>
+            </div>
+            <div class="example">
+                <p><strong>প্রশ্ন:</strong> "This" শব্দের অর্থ কী?</p>
+                <p><strong>রাসেলের উত্তর (ভুল):</strong> যে বস্তুটি আমি এখন দেখাচ্ছি।<br>
+                <strong>স্ট্রসনের উত্তর (সঠিক):</strong> "This" শব্দের অর্থ হলো <strong>ব্যবহারের নিয়ম</strong> — এটি দিয়ে কথক নিকটবর্তী কোনো কিছুকে নির্দেশ করেন। কিন্তু শব্দটি নিজে কোনো বস্তুকে নির্দেশ করে না!</p>
+            </div>
+            <div class="quote">
+                "Mentioning, or referring to, something is not something an expression does; it is something that some one can use an expression to do. Mentioning, or referring to, something is a characteristic of a use of an expression."
+                <br><br>
+                <em>— স্ট্রসন, On Referring</em>
+            </div>
+            <p>অর্থাত্ — <strong>নির্দেশনা অভিব্যক্তির (expression) বৈশিষ্ট্য নয়; এটি অভিব্যক্তির ব্যবহারের (use) বৈশিষ্ট্য।</strong></p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <strong>অর্থ (Meaning)</strong> = ভাষার নিয়ম, অভ্যাস, প্রথা (conventions)
+                </div>
+                <div class="timeline-item">
+                    <strong>নির্দেশনা (Mentioning)</strong> = নির্দিষ্ট ব্যবহারে কোনো কিছুকে বোঝানো
+                </div>
+                <div class="timeline-item">
+                    <strong>সত্য-মিথ্যা (Truth)</strong> = বাক্যের ব্যবহারের বৈশিষ্ট্য, বাক্যের নয়
+                </div>
+                <div class="timeline-item">
+                    <strong>বাক্য (Sentence)</strong> = অর্থবহ হতে পারে, কিন্তু সত্য/মিথ্যা নয়
+                </div>
+            </div>
+        </div>
+
+        <div class="section scroll-reveal" id="sec5">
+            <div class="section-number">৫</div>
+            <h2>সত্য-মিথ্যার প্রশ্ন কখনো উঠে না</h2>
+            <p>এখন মূল প্রশ্নে ফিরি — "ফ্রান্সের রাজা জ্ঞানী" বর্তমানে বললে কী হয়?</p>
+            <div class="highlight-box gold">
+                <h3 style="border:none; padding:0; margin:0 0 10px 0; color: var(--gold);">🎯 স্ট্রসনের মত</h3>
+                <p>যদি কেউ গম্ভীরভাবে বলে "ফ্রান্সের রাজা জ্ঞানী", আমরা কী বলব? আমরা কি বলব "তা মিথ্যা"? <strong>না!</strong> আমরা বলব — "আপনি ভুল বোঝেন, ফ্রান্সে এখন কোনো রাজা নেই।"</p>
+            </div>
+            <div class="comparison">
+                <div class="comparison-card russell">
+                    <h4>🔴 রাসেল বলেন</h4>
+                    <p>বাক্যটি <strong>মিথ্যা</strong>। কারণ এর একটি অংশ (ফ্রান্সের রাজা আছে) মিথ্যা। তাই সমগ্র বাক্যটি মিথ্যা।</p>
+                </div>
+                <div class="comparison-card strawson">
+                    <h4>🟢 স্ট্রসন বলেন</h4>
+                    <p>বাক্যটি <strong>না সত্য, না মিথ্যা</strong>। কারণ এটি দিয়ে কেউ কাউকে নির্দেশ করছে না। নির্দেশনা ব্যর্থ হলে সত্য-মিথ্যার প্রশ্নই ওঠে না।</p>
+                </div>
+            </div>
+            <div class="example">
+                <p><strong>উদাহরণ:</strong> ধরুন কেউ বলে "আমার হাতে এটি একটি চমৎকার লাল জিনিস" — কিন্তু তার হাতে কিছু নেই!</p>
+                <p>আপনি কি বলবেন "তা মিথ্যা"? <strong>না!</strong> আপনি বলবেন — "কিন্তু তোমার হাতে কিছু নেই!" আপনি তাকে খণ্ডন (contradict) করছেন না, বরং তাকে সংশোধন করছেন।</p>
+            </div>
+            <h3>"Imply"-এর বিশেষ অর্থ</h3>
+            <p>স্ট্রসন বলেন — "The king of France is wise" বলা মানে <strong>কোনো এক অর্থে (in some sense)</strong> বোঝায় যে ফ্রান্সের রাজা আছে। কিন্তু এটি <strong>entail</strong> (যৌক্তিকভাবে অনুসরণ) করে না।</p>
+            <div class="diagram">
+                <div class="diagram-title">📊 Entailment vs Implication</div>
+                <div class="flow-diagram">
+                    <div class="flow-box" style="border-color: var(--purple);">"ফ্রান্সের রাজা জ্ঞানী"</div>
+                    <div class="arrow">⬇</div>
+                    <div class="flow-box" style="border-color: var(--orange);">Implied (নির্দেশিত): রাজা আছে<br><small>কিন্তু দাবি করা হয় না</small></div>
+                    <div class="arrow">≠</div>
+                    <div class="flow-box" style="border-color: var(--accent);">Entailed (অনুসৃত): নয়<br><small>বাক্যটি দাবি করে না যে রাজা আছে</small></div>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <h3 style="border:none; padding:0; margin:0 0 10px 0;">💡 মূল বক্তব্য</h3>
+                <p>নির্দিষ্ট নিবন্ধ "the"-এর একটি <strong>প্রথাগত কাজ (conventional function)</strong> হলো সংকেত দেওয়া যে একটি অনন্য নির্দেশনা (unique reference) করা হচ্ছে। এটি একটি <strong>সংকেত (signal)</strong>, লুকানো দাবি (disguised assertion) নয়!</p>
+            </div>
+        </div>
+
+        <div class="section scroll-reveal" id="sec6">
+            <div class="section-number">৬</div>
+            <h2>নির্দেশনার নিয়ম (Rules of Referring)</h2>
+            <p>স্ট্রসন বলেন — ভাষার দুটি মৌলিক কাজ:</p>
+            <div class="comparison">
+                <div class="comparison-card" style="border-color: var(--gold);">
+                    <h4 style="color: var(--gold);">🎯 নির্দেশনার কাজ (Referring Task)</h4>
+                    <p><strong>প্রশ্ন:</strong> "কে/কোনটি নিয়ে কথা বলছ?"<br><br>
+                    এই প্রশ্ন এড়াতে আমরা <strong>নির্দেশক (referring)</strong> অভিব্যক্তি ব্যবহার করি।</p>
+                </div>
+                <div class="comparison-card" style="border-color: var(--green);">
+                    <h4 style="color: var(--green);">📝 বর্ণনার কাজ (Attributive Task)</h4>
+                    <p><strong>প্রশ্ন:</strong> "তার/তার সম্পর্কে কী বলছ?"<br><br>
+                    এই প্রশ্নের উত্তর দিতে আমরা <strong>বিশেষণ (predicative)</strong> অভিব্যক্তি ব্যবহার করি।</p>
+                </div>
+            </div>
+            <div class="diagram">
+                <div class="diagram-title">🔄 একটি সাধারণ বাক্যের কাঠামো</div>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 20px;">
+                    <div style="background: linear-gradient(135deg, var(--gold), var(--orange)); padding: 20px 30px; border-radius: 15px; font-weight: 700; color: white;">
+                        Subject<br><small>নির্দেশনা</small>
+                    </div>
+                    <div style="font-size: 2rem; color: var(--light);">+</div>
+                    <div style="background: linear-gradient(135deg, var(--green), var(--teal)); padding: 20px 30px; border-radius: 15px; font-weight: 700; color: white;">
+                        Predicate<br><small>বর্ণনা</small>
+                    </div>
+                    <div style="font-size: 2rem; color: var(--light);">=</div>
+                    <div style="background: linear-gradient(135deg, var(--purple), var(--accent)); padding: 20px 30px; border-radius: 15px; font-weight: 700; color: white;">
+                        Complete Statement<br><small>সম্পূর্ণ বিবৃতি</small>
+                    </div>
+                </div>
+            </div>
+            <h3>নির্দেশনার জন্য প্রয়োজনীয় শর্ত</h3>
+            <p>অনন্য নির্দেশনা (unique reference) করতে হলে দুটি জিনিস লাগে:</p>
+            <ul class="bullet-list">
+                <li><strong>সংকেত (Signal):</strong> যে অনন্য নির্দেশনা করা হচ্ছে তা বোঝানো — "the", "this", "that", নাম ইত্যাদি দিয়ে</li>
+                <li><strong>প্রসঙ্গ (Context):</strong> কোন নির্দিষ্ট বস্তু/ব্যক্তিকে বোঝানো হচ্ছে তা প্রসঙ্গ থেকে বোঝা — সময়, স্থান, পরিস্থিতি, কথকের পরিচয় ইত্যাদি</li>
+            </ul>
+            <div class="highlight-box teal">
+                <h3 style="border:none; padding:0; margin:0 0 10px 0; color: var(--green);">🔑 গুরুত্বপূর্ণ পার্থক্য</h3>
+                <p><strong>বর্ণনামূলক ব্যবহারের (ascriptive use)</strong> শর্ত পূরণ হওয়া বাক্যের অংশ (stated)। কিন্তু <strong>নির্দেশনামূলক ব্যবহারের (referring use)</strong> শর্ত পূরণ হওয়া বাক্যের অংশ নয় — এটি শুধু <strong>নির্দেশিত (implied)</strong>।</p>
+            </div>
+            <div class="example">
+                <p><strong>"The table is covered with books"</strong></p>
+                <p>এখানে "the table" দিয়ে একটি নির্দিষ্ট টেবিলকে বোঝানো হয়েছে। কিন্তু বাক্যটি <strong>দাবি করে না</strong> যে পৃথিবীতে একটিমাত্র টেবিল আছে। এটি শুধু <strong>নির্দেশ করে</strong> যে কথক একটি নির্দিষ্ট টেবিলের কথা বলছেন।</p>
+            </div>
+        </div>
+
+        <div class="section scroll-reveal" id="sec7">
+            <div class="section-number">৭</div>
+            <h2>বিভিন্ন ধরনের নির্দেশক (Types of Referring Expressions)</h2>
+            <p>স্ট্রসন চার ধরনের অভিব্যক্তির কথা বলেন যেগুলো "অনন্য নির্দেশনার ব্যবহারে (uniquely referring use)" ব্যবহৃত হয়:</p>
+            <div class="expression-types">
+                <div class="expr-card">
+                    <div class="icon">👆</div>
+                    <h4>নির্দেশক সর্বনাম</h4>
+                    <p>"this", "that"<br>নিকটবর্তী/দূরবর্তী বস্তু নির্দেশ করে</p>
+                </div>
+                <div class="expr-card">
+                    <div class="icon">🏷️</div>
+                    <h4>নিজস্ব নাম</h4>
+                    <p>"Napoleon", "John", "Venice"<br>বিশেষ ব্যক্তি/স্থানের নাম</p>
+                </div>
+                <div class="expr-card">
+                    <div class="icon">🙋</div>
+                    <h4>ব্যক্তিগত সর্বনাম</h4>
+                    <p>"he", "she", "I", "you", "it"<br>কথক/শ্রোতা/অন্যকে নির্দেশ করে</p>
+                </div>
+                <div class="expr-card">
+                    <div class="icon">📌</div>
+                    <h4>নির্দিষ্ট বিবরণ</h4>
+                    <p>"the table", "the old man"<br>"the" + noun — অনন্য নির্দেশনা</p>
+                </div>
+            </div>
+            <h3>নির্দেশকদের তিনটি পার্থক্য</h3>
+            <div class="comparison">
+                <div class="comparison-card" style="border-color: var(--purple);">
+                    <h4 style="color: var(--purple);">১. প্রসঙ্গ-নির্ভরতা</h4>
+                    <p>কতটা প্রসঙ্গের উপর নির্ভরশীল?</p>
+                    <ul class="bullet-list">
+                        <li>"I", "it" → সর্বাধিক নির্ভরশীল</li>
+                        <li>"the author of Waverley" → সর্বনিম্ন নির্ভরশীল</li>
+                    </ul>
+                </div>
+                <div class="comparison-card" style="border-color: var(--green);">
+                    <h4 style="color: var(--green);">২. বর্ণনামূলক অর্থ</h4>
+                    <p>কতটা বর্ণনামূলক তথ্য দেয়?</p>
+                    <ul class="bullet-list">
+                        <li>"Horace" → শূন্য (pure name)</li>
+                        <li>"he" → অল্প (minimal)</li>
+                        <li>"the round table" → সর্বাধিক</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="comparison">
+                <div class="comparison-card" style="border-color: var(--gold);">
+                    <h4 style="color: var(--gold);">৩. নিয়মের ধরন</h4>
+                    <p><strong>(i) সাধারণ নিয়ম:</strong> সর্বনাম, "the so-and-so"<br><br>
+                    <strong>(ii) বিশেষ নিয়ম:</strong> সাধারণ নাম (proper names) — প্রতিটি ব্যবহারের জন্য আলাদা বিশেষ নিয়ম। কারো নাম না জানা মানে ভাষা না জানা নয়!</p>
+                </div>
+            </div>
+            <div class="example">
+                <p><strong>"I" শব্দের অর্থ:</strong></p>
+                <p>"I" শব্দের অর্থ হলো — এটি যে কেউ ব্যবহার করতে পারে নিজেকে নির্দেশ করতে। কিন্তু "I" নিজে কোনো নির্দিষ্ট ব্যক্তিকে নির্দেশ করে না। একই "I" শব্দ অসংখ্য ব্যক্তি দ্বারা অসংখ্য ব্যবহারে অসংখ্য ব্যক্তিকে নির্দেশ করতে পারে।</p>
+            </div>
+        </div>
+<div class="section scroll-reveal" id="sec8">
+            <div class="section-number">৮</div>
+            <h2>অনির্দিষ্ট নির্দেশনা ও চিহ্নিতকরণ</h2>
+            <h3>(ক) অনির্দিষ্ট নির্দেশনা (Indefinite References)</h3>
+            <p>সব নির্দেশনাই "কে/কোনটি" প্রশ্ন এড়ায় না। কিছু নির্দেশনা এই প্রশ্নকে আমন্ত্রণ জানায়:</p>
+            <div class="example">
+                <p><strong>"A man told me that..."</strong> (কেউ একজন আমাকে বলেছিল...)</p>
+                <p><strong>"Someone told me that..."</strong> (কেউ একজন আমাকে বলেছিল...)</p>
+                <p>এখানে বক্তা জানতে চান না বা জানাতে চান না কে সেই ব্যক্তি। "A" বা "someone" ব্যবহার করে বক্তা বলছেন — "কেউ একজন, কিন্তু আমি বলছি নে কে।"</p>
+            </div>
+            <div class="highlight-box">
+                <h3 style="border:none; padding:0; margin:0 0 10px 0;">💡 "The" vs "A"-এর পার্থক্য</h3>
+                <p><strong>"The":</strong> পূর্ববর্তী নির্দেশনার পুনরাবৃত্তি বা প্রসঙ্গ থেকে অনন্য নির্দেশনা বোঝায়।<br>
+                <strong>"A":</strong> যখন প্রসঙ্গ যথেষ্ট নয় বা বক্তা পরিচয় গোপন রাখতে চান।</p>
+            </div>
+            <h3>(খ) চিহ্নিতকরণ বিবৃতি (Identification Statements)</h3>
+            <p>বাক্য যেমন — <strong>"Napoleon was the man who ordered the execution of the Duc D'Enghien"</strong></p>
+            <div class="example">
+                <p>এখানে "Napoleon" এবং "the man who..." দুটোই একই ব্যক্তিকে নির্দেশ করে। তাহলে কী দুবার একই কথা বলা হলো? স্ট্রসন বলেন — <strong>না!</strong></p>
+                <p>এটি "identity" (সমানতা) নয়, "identification" (চিহ্নিতকরণ)। বক্তা ধরে নিচ্ছেন শ্রোতা জানেন কেউ একজন Duc D'Enghien-এর হত্যাদেশ দিয়েছিলেন, কিন্তু জানেন না তিনি কে। তাই বক্তা বলছেন — "সেই ব্যক্তি Napoleon ছিলেন।"</p>
+            </div>
+            <div class="comparison">
+                <div class="comparison-card" style="border-color: var(--orange);">
+                    <h4 style="color: var(--orange);">(বি) সরাসরি বর্ণনা</h4>
+                    <p>"Napoleon ordered the execution..."<br><br>
+                    এটি এমন শ্রোতার জন্য যে জানে না কেউ হত্যাদেশ দিয়েছিলেন।</p>
+                </div>
+                <div class="comparison-card" style="border-color: var(--purple);">
+                    <h4 style="color: var(--purple);">(ক) চিহ্নিতকরণ</h4>
+                    <p>"Napoleon was the man who ordered..."<br><br>
+                    এটি এমন শ্রোতার জন্য যে জানে কেউ হত্যাদেশ দিয়েছিলেন, কিন্তু জানে না কে।</p>
+                </div>
+            </div>
+            <h3>(গ) বিষয় ও বিশেষণের যুক্তি (Logic of Subjects and Predicates)</h3>
+            <p>স্ট্রসন বলেন — ঐতিহ্যবাহী যুক্তিবিদ্যার সমালোচনা (যেমন Square of Opposition) ভুলভাবে করা হয়েছে। কারণ সমালোচকরা বুঝতে পারেননি যে নির্দেশনার ব্যবহার <strong>নির্দেশিত (implied)</strong> করে অস্তিত্ব, কিন্তু <strong>দাবি (assert)</strong> করে না।</p>
+            <div class="highlight-box teal">
+                <h3 style="border:none; padding:0; margin:0 0 10px 0; color: var(--green);">🔑 স্ট্রসনের সমাধান</h3>
+                <p>যদি আমরা বিবৃতিগুলোকে এভাবে বুঝি — যে সত্য-মিথ্যার প্রশ্ন ওঠে না যতক্ষণ না বিষয়ের (subject) অস্তিত্ব নিশ্চিত — তবে ঐতিহ্যবাহী যুক্তির সব নিয়ম সঠিক থাকে।</p>
+            </div>
+            <div class="example">
+                <p><strong>উদাহরণ:</strong> একজন নিঃসন্তান ব্যক্তিকে জিজ্ঞাসা করা হলো — "তোমার সব সন্তান কি ঘুমিয়ে আছে?"</p>
+                <p>তিনি কি "হ্যাঁ" বলবেন? <strong>না!</strong> কারণ তাঁর কোনো সন্তান নেই। কিন্তু তিনি "না"-ও বলবেন না। প্রশ্নটিই ওঠে না।</p>
+            </div>
+        </div>
+
+        <div class="section scroll-reveal" id="sec9">
+            <div class="section-number">৯</div>
+            <h2>সারসংক্ষেপ ও তুলনা</h2>
+            <div class="summary">
+                <h3 style="border:none; padding:0; margin:0 0 15px 0; color: var(--green);">📋 সারসংক্ষেপ</h3>
+                <p><strong>রাসেলের তত্ত্ব:</strong> "The king of France is wise" = তিনটি প্রস্তাবের সমষ্টি। অস্তিত্বের দাবি বাক্যের অংশ। বাক্যটি মিথ্যা।</p>
+                <p style="margin-top:15px;"><strong>স্ট্রসনের তত্ত্ব:</strong> বাক্যটি অর্থবহ (significant), কিন্তু বর্তমানে বললে না সত্য, না মিথ্যা। কারণ এটি দিয়ে কেউ কাউকে নির্দেশ করছে না। নির্দেশনা ব্যর্থ হলে সত্য-মিথ্যার প্রশ্নই ওঠে না।</p>
+            </div>
+            <div class="diagram">
+                <div class="diagram-title">⚔️ রাসেল vs স্ট্রসন — মূল পার্থক্য</div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div style="background: rgba(233,69,96,0.2); border: 2px solid var(--accent); border-radius: 15px; padding: 20px;">
+                        <h4 style="color: var(--accent); text-align: center; margin-bottom: 15px;">🔴 রাসেল</h4>
+                        <ul class="bullet-list">
+                            <li>যুক্তিগত বিশ্লেষণ (Logical Analysis)</li>
+                            <li>বাক্য = প্রস্তাবের সমষ্টি</li>
+                            <li>বিবরণ = লুকানো অস্তিত্ববাদী বাক্য</li>
+                            <li>বাক্যটি মিথ্যা (false)</li>
+                            <li>ব্যাকরণগত রূপ ≠ যুক্তিগত রূপ</li>
+                            <li>"The so-and-so" কখনো বিষয় নয়</li>
+                        </ul>
+                    </div>
+                    <div style="background: rgba(0,184,148,0.2); border: 2px solid var(--green); border-radius: 15px; padding: 20px;">
+                        <h4 style="color: var(--green); text-align: center; margin-bottom: 15px;">🟢 স্ট্রসন</h4>
+                        <ul class="bullet-list">
+                            <li>ভাষার ব্যবহার (Use of Language)</li>
+                            <li>বাক্য ≠ ব্যবহার ≠ উচ্চারণ</li>
+                            <li>বিবরণ = নির্দেশনার যন্ত্র</li>
+                            <li>বাক্যটি না সত্য, না মিথ্যা</li>
+                            <li>ব্যাকরণগত রূপ = যুক্তিগত রূপ</li>
+                            <li>"The so-and-so" বিষয় হতে পারে</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="highlight-box gold">
+                <h3 style="border:none; padding:0; margin:0 0 10px 0; color: var(--gold);">⭐ স্ট্রসনের মৌলিক অবদান</h3>
+                <p>১. <strong>Sentence vs Use vs Utterance</strong> — তিন স্তরের পার্থক্য<br>
+                ২. <strong>Meaning vs Mentioning</strong> — অর্থ ও নির্দেশনার পার্থক্য<br>
+                ৩. <strong>Truth-value gap</strong> — নির্দেশনা ব্যর্থ হলে সত্য-মিথ্যার প্রশ্ন ওঠে না<br>
+                ৪. <strong>Implication vs Entailment</strong> — নির্দেশনা নির্দেশিত করে, কিন্তু দাবি করে না<br>
+                ৫. <strong>Referring vs Ascriptive use</strong> — নির্দেশনামূলক ও বর্ণনামূলক ব্যবহারের পার্থক্য</p>
+            </div>
+            <div class="quote">
+                "Ordinary language has no exact logic."
+                <br><br>
+                <em>— স্ট্রসন, On Referring (শেষ বাক্য)</em>
+            </div>
+            <p>স্ট্রসন বলেন — না অ্যারিস্টোটেলীয় যুক্তি, না রাসেলীয় যুক্তি সাধারণ ভাষার "ঠিক যুক্তি" দেয়। কারণ সাধারণ ভাষার কোনো "ঠিক যুক্তি" নেই। ভাষা তার নিজস্ব নিয়মে চলে, যা শুধু যুক্তির নিয়মে বন্দি করা যায় না।</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <h2>✍️ প্রস্তুতকারক</h2>
+        <div class="author-name">নিজামউদ্দিন</div>
+        <div class="dept">দর্শন বিভাগ</div>
+        <div class="uni">বিশ্ব ভারতী</div>
+    </div>
+
+    <script>
+        // Create animated particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Scroll reveal animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for TOC links
+        document.querySelectorAll('.toc a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

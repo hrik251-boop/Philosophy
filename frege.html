@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frege "Sence & Reference"</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --pink-50: #fdf2f8;
+            --pink-100: #fce7f3;
+            --pink-200: #fbcfe8;
+            --pink-300: #f9a8d4;
+            --pink-400: #f472b6;
+            --pink-500: #ec4899;
+            --pink-600: #db2777;
+            --pink-700: #be185d;
+            --pink-800: #9d174d;
+            --pink-900: #831843;
+            --rose-50: #fff1f2;
+            --rose-100: #ffe4e6;
+            --rose-200: #fecdd3;
+            --rose-300: #fda4af;
+            --rose-400: #fb7185;
+            --rose-500: #f43f5e;
+            --rose-600: #e11d48;
+            --purple-100: #f3e8ff;
+            --purple-400: #c084fc;
+            --purple-600: #9333ea;
+        } 
+        
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans Bengali', sans-serif;
+            background: linear-gradient(135deg, var(--pink-50) 0%, var(--rose-50) 50%, var(--purple-100) 100%);
+            min-height: 100vh;
+            color: var(--pink-900);
+            line-height: 2;
+            overflow-x: hidden;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 10px; height: 10px;
+            background: var(--pink-300);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-100px) rotate(180deg); opacity: 0.6; }
+        }
+
+        .hero {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: linear-gradient(135deg, var(--pink-600) 0%, var(--rose-600) 50%, var(--purple-600) 100%);
+            color: white;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            margin-bottom: 40px;
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: fadeInDown 1s ease-out;
+        }
+        .hero .subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        .hero .author-badge {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 30px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(15px);
+            padding: 15px 0;
+            box-shadow: 0 4px 20px rgba(236, 72, 153, 0.15);
+            border-bottom: 2px solid var(--pink-200);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 0 20px;
+        }
+        .nav-btn {
+            padding: 10px 20px;
+            border: none;
+            background: linear-gradient(135deg, var(--pink-100), var(--rose-100));
+            color: var(--pink-700);
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .nav-btn:hover {
+            background: linear-gradient(135deg, var(--pink-500), var(--rose-500));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(236, 72, 153, 0.3);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .section {
+            background: rgba(255,255,255,0.92);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(236, 72, 153, 0.1);
+            border: 1px solid var(--pink-200);
+            position: relative;
+            overflow: hidden;
+        }
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 5px;
+            background: linear-gradient(90deg, var(--pink-400), var(--rose-400), var(--purple-400), var(--pink-400));
+            background-size: 200% auto;
+            animation: shimmer 3s linear infinite;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--pink-700);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .section-title i { font-size: 1.5rem; color: var(--pink-500); }
+        .section-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px; height: 45px;
+            background: linear-gradient(135deg, var(--pink-500), var(--rose-500));
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .card {
+            background: linear-gradient(135deg, var(--pink-50), var(--rose-50));
+            border-radius: 20px;
+            padding: 30px;
+            margin: 25px 0;
+            border-left: 5px solid var(--pink-500);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.15);
+        }
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--pink-700);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card-title i { color: var(--pink-500); }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+            border: 2px dashed var(--pink-400);
+            border-radius: 16px;
+            padding: 25px;
+            margin: 20px 0;
+            position: relative;
+        }
+        .highlight-box::before {
+            content: '💡';
+            position: absolute;
+            top: -15px; left: 20px;
+            background: white;
+            padding: 0 10px;
+            font-size: 1.5rem;
+        }
+        .highlight-box p { margin-top: 10px; }
+
+        .example-box {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-radius: 16px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 2px solid #f59e0b;
+            position: relative;
+        }
+        .example-box::before {
+            content: '✨ উদাহরণ';
+            position: absolute;
+            top: -12px; left: 20px;
+            background: #f59e0b;
+            color: white;
+            padding: 3px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .example-box p, .example-box li { margin-top: 15px; }
+
+        .quote-box {
+            background: linear-gradient(135deg, var(--purple-100), var(--pink-100));
+            border-left: 6px solid var(--purple-600);
+            border-radius: 0 16px 16px 0;
+            padding: 25px 30px;
+            margin: 25px 0;
+            font-style: italic;
+            color: var(--pink-800);
+            position: relative;
+        }
+        .quote-box::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--pink-300);
+            position: absolute;
+            top: -10px; left: 15px;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        .quote-box p { padding-left: 30px; font-weight: 500; }
+
+        .diagram {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin: 30px 0;
+            text-align: center;
+            border: 2px solid var(--pink-200);
+            box-shadow: 0 5px 20px rgba(236, 72, 153, 0.08);
+        }
+        .diagram-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--pink-700);
+            margin-bottom: 25px;
+        }
+
+        .three-levels {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .level-box {
+            padding: 25px 30px;
+            border-radius: 20px;
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+            animation: pulse 3s infinite ease-in-out;
+        }
+        .level-box:nth-child(1) { animation-delay: 0s; }
+        .level-box:nth-child(2) { animation-delay: 0.5s; }
+        .level-box:nth-child(3) { animation-delay: 1s; }
+        .level-conception {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 3px solid #f59e0b;
+        }
+        .level-sense {
+            background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+            border: 3px solid var(--pink-500);
+        }
+        .level-reference {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            border: 3px solid #3b82f6;
+        }
+        .level-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            opacity: 0.8;
+        }
+        .level-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .level-desc {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .arrow-down {
+            font-size: 2rem;
+            color: var(--pink-400);
+            animation: bounce 2s infinite;
+        }
+
+        .telescope-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .telescope-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .telescope-item {
+            padding: 20px 25px;
+            border-radius: 16px;
+            text-align: center;
+            min-width: 180px;
+        }
+        .telescope-moon {
+            background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+            border: 3px solid #6366f1;
+        }
+        .telescope-image {
+            background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+            border: 3px solid var(--pink-500);
+        }
+        .telescope-retina {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 3px solid #f59e0b;
+        }
+        .telescope-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        .telescope-meaning {
+            font-size: 0.9rem;
+            color: var(--pink-700);
+            margin-top: 5px;
+        }
+        .telescope-arrow {
+            font-size: 1.5rem;
+            color: var(--pink-400);
+        }
+
+        .star-diagram {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+        .star-path {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        .star-name {
+            padding: 20px 30px;
+            border-radius: 16px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: center;
+            min-width: 220px;
+        }
+        .star-morning {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 3px solid #f59e0b;
+        }
+        .star-evening {
+            background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+            border: 3px solid var(--pink-500);
+        }
+        .star-sense {
+            background: white;
+            border: 2px dashed var(--pink-400);
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            max-width: 220px;
+        }
+        .star-arrow {
+            font-size: 2rem;
+            color: var(--pink-500);
+        }
+        .star-venus {
+            padding: 30px 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fde68a, #fbbf24);
+            border: 4px solid #f59e0b;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #92400e;
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+            animation: pulse 3s infinite;
+        }
+
+        .truth-diagram {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+        .truth-box {
+            padding: 25px 35px;
+            border-radius: 20px;
+            text-align: center;
+            min-width: 200px;
+            transition: all 0.3s ease;
+        }
+        .truth-box:hover { transform: scale(1.05); }
+        .truth-true {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            border: 3px solid #10b981;
+        }
+        .truth-false {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            border: 3px solid #ef4444;
+        }
+        .truth-label { font-size: 2rem; font-weight: 800; }
+        .truth-desc {
+            font-size: 0.95rem;
+            margin-top: 8px;
+            color: var(--pink-800);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 25px 0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(236, 72, 153, 0.1);
+        }
+        .comparison-table th {
+            background: linear-gradient(135deg, var(--pink-500), var(--rose-500));
+            color: white;
+            padding: 18px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .comparison-table td {
+            padding: 18px;
+            background: white;
+            border-bottom: 1px solid var(--pink-100);
+        }
+        .comparison-table tr:hover td { background: var(--pink-50); }
+        .comparison-table tr:last-child td { border-bottom: none; }
+
+        .styled-list {
+            list-style: none;
+            padding: 0;
+        }
+        .styled-list li {
+            padding: 12px 0 12px 40px;
+            position: relative;
+            border-bottom: 1px dashed var(--pink-200);
+        }
+        .styled-list li:last-child { border-bottom: none; }
+        .styled-list li::before {
+            content: '🌸';
+            position: absolute;
+            left: 0;
+            top: 12px;
+        }
+
+        .key-term {
+            background: linear-gradient(135deg, var(--pink-200), var(--rose-200));
+            padding: 2px 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--pink-800);
+        }
+
+        .footer {
+            background: linear-gradient(135deg, var(--pink-700), var(--rose-700), var(--purple-700));
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 60px;
+            clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+        }
+        .footer h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+        .footer .dept {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        .footer .uni {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+        .footer .heart {
+            font-size: 2rem;
+            margin-top: 20px;
+            animation: pulse 1.5s infinite;
+            display: inline-block;
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .process-flow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+        .process-step {
+            padding: 18px 25px;
+            background: linear-gradient(135deg, var(--pink-100), var(--rose-100));
+            border-radius: 16px;
+            border: 2px solid var(--pink-300);
+            text-align: center;
+            min-width: 150px;
+        }
+        .process-step .step-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--pink-600);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .process-step .step-content {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--pink-800);
+            margin-top: 5px;
+        }
+        .process-arrow {
+            font-size: 1.5rem;
+            color: var(--pink-500);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero .subtitle { font-size: 1rem; }
+            .section { padding: 25px; }
+            .section-title { font-size: 1.5rem; }
+            .three-levels { flex-direction: column; }
+            .star-diagram { flex-direction: column; align-items: center; }
+            .telescope-row { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <div class="hero">
+        <h1>Sence & Reference</h1>
+        <p class="subtitle">Frege (1848-1925)</p>
+        <div class="author-badge">
+            <i class="fas fa-book-open"></i> Über Sinn und Bedeutung (1892)
+        </div>
+    </div>
+
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="#intro" class="nav-btn">পরিচিতি</a>
+            <a href="#problem" class="nav-btn">সমস্যা</a>
+            <a href="#sense" class="nav-btn">অর্থ (Sense)</a>
+            <a href="#reference" class="nav-btn">উল্লেখ (Reference)</a>
+            <a href="#conception" class="nav-btn">ধারণা</a>
+            <a href="#sentence" class="nav-btn">বাক্য</a>
+            <a href="#subordinate" class="nav-btn">অধীন বাক্য</a>
+            <a href="#summary" class="nav-btn">সারসংক্ষেপ</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <section class="section animate-on-scroll" id="intro">
+            <h2 class="section-title">
+                <span class="section-number">১</span>
+                <i class="fas fa-user-graduate"></i>
+                গটলব ফ্রেগ কে ছিলেন?
+            </h2>
+            
+            <div class="card">
+                <div class="card-title"><i class="fas fa-star"></i> সংক্ষিপ্ত পরিচয়</div>
+                <p><strong>গটলব ফ্রেগ (Gottlob Frege, ১৮৪৮-১৯২৫)</strong> ছিলেন একজন জার্মান গণিতবিদ, যুক্তিবিদ এবং দার্শনিক। তাকে আধুনিক যুক্তিবিদ্যা (Modern Logic) এবং ভাষাতাত্ত্বিক দর্শন (Philosophy of Language) এর জনক বলা হয়।</p>
+                <p style="margin-top:15px;">তার সবচেয়ে প্রভাবশালী রচনাগুলোর মধ্যে একটি হলো <strong>"Über Sinn und Bedeutung"</strong> (অর্থ ও উল্লেখ), যা ১৮৯২ সালে প্রকাশিত হয়। এই রচনায় তিনি দেখিয়েছেন যে, একটি নাম বা চিহ্নের (sign) শুধু উল্লেখ (reference) নয়, এর পাশাপাশি একটি <span class="key-term">অর্থ (sense)</span> ও থাকে।</p>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>মূল প্রশ্ন:</strong> যখন আমরা কোনো কিছুর নাম বলি, তখন আমরা কী বোঝাতে চাই? শুধু সেই বস্তুটিকে, নাকি সেই বস্তুকে উপস্থাপন করার একটি বিশেষ পদ্ধতিকেও?</p>
+            </div>
+        </section>
+
+        <section class="section animate-on-scroll" id="problem">
+            <h2 class="section-title">
+                <span class="section-number">২</span>
+                <i class="fas fa-question-circle"></i>
+                মূল সমস্যা: পরিচয় কী ধরনের সম্পর্ক?
+            </h2>
+
+            <p>ফ্রেগ তার রচনার শুরুতেই একটি মৌলিক প্রশ্ন তোলেন: <strong>"a = a" এবং "a = b"</strong> — এই দুটি বাক্যের মধ্যে পার্থক্য কী?</p>
+
+            <div class="example-box">
+                <p><strong>উদাহরণ ১:</strong> "সকালের তারকা = সকালের তারকা" (Morning Star = Morning Star)</p>
+                <p>এটি একটি <strong>তrivial</strong> বা স্বতঃসিদ্ধ কথা। এটি আমাদের কোনো নতুন জ্ঞান দেয় না।</p>
+                <p style="margin-top:15px;"><strong>উদাহরণ ২:</strong> "সকালের তারকা = সন্ধ্যার তারকা" (Morning Star = Evening Star)</p>
+                <p>কিন্তু এই বাক্যটি বিজ্ঞানের ইতিহাসে একটি <strong>বিপ্লবী আবিষ্কার</strong> ছিল! প্রাচীনকাল থেকে মানুষ ভাবত সকালে আকাশে যে উজ্জ্বল তারকাটি দেখা যায় এবং সন্ধ্যায় যেটি দেখা যায়, সেগুলো আলাদা। কিন্তু পরে জানা গেল — দুটিই আসলে <strong>শুক্রগ্রহ (Venus)</strong>!</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><i class="fas fa-lightbulb"></i> ফ্রেগের বড় প্রশ্ন</div>
+                <p>যদি পরিচয় (identity) কেবল বস্তুগুলোর মধ্যেকার একটি সম্পর্ক হয়, তাহলে "a = a" এবং "a = b" — দুটির মধ্যে পার্থক্য কোথায়? দুটিই তো একই বস্তুকে বোঝায়!</p>
+                <p style="margin-top:15px;">কিন্তু বাস্তবে, "a = b" আমাদের <strong>নতুন জ্ঞান</strong> দেয়, আর "a = a" দেয় না। এর মানে হলো — শুধু বস্তুটিই (reference) নয়, এর <strong>উপস্থাপনের পদ্ধতি (mode of presentation)</strong> ও গুরুত্বপূর্ণ।</p>
+            </div>
+
+            <div class="quote-box">
+                <p>"a=a এবং a=b স্পষ্টভাবে ভিন্ন জ্ঞানগত মূল্যের (cognitive value) বিবৃতি; a=a আগে থেকেই সত্য এবং ক্যান্টের মতে এটি বিশ্লেষণাত্মক, কিন্তু a=b আকারের বিবৃতি প্রায়শই আমাদের জ্ঞানের অমূল্য সম্প্রসারণ ঘটায়।"</p>
+            </div>
+        </section>
+
+        <section class="section animate-on-scroll" id="sense">
+            <h2 class="section-title">
+                <span class="section-number">৩</span>
+                <i class="fas fa-eye"></i>
+                অর্থ (Sense / Sinn) কী?
+            </h2>
+
+            <p>ফ্রেগ বলেন, প্রতিটি চিহ্নের (sign) সাথে দুটি জিনিস জড়িত:</p>
+            
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-label">প্রথম স্তর</div>
+                    <div class="step-content">চিহ্ন (Sign)</div>
+                </div>
+                <div class="process-arrow">➜</div>
+                <div class="process-step">
+                    <div class="step-label">দ্বিতীয় স্তর</div>
+                    <div class="step-content">অর্থ (Sense)</div>
+                </div>
+                <div class="process-arrow">➜</div>
+                <div class="process-step">
+                    <div class="step-label">তৃতীয় স্তর</div>
+                    <div class="step-content">উল্লেখ (Reference)</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><i class="fas fa-book"></i> অর্থ (Sense) এর সংজ্ঞা</div>
+                <p><span class="key-term">অর্থ (Sense)</span> হলো সেই উপায় বা পদ্ধতি, যার মাধ্যমে উল্লেখ (reference) আমাদের কাছে উপস্থাপিত হয়। এটি চিহ্নের মধ্যে থাকে এবং এটি বস্তুর "উপস্থাপনের ধরন" (mode of presentation)।</p>
+            </div>
+
+            <div class="diagram">
+                <div class="diagram-title">🌟 সকালের তারকা বনাম সন্ধ্যার তারকা — অর্থ ও উল্লেখ</div>
+                <div class="star-diagram">
+                    <div class="star-path">
+                        <div class="star-name star-morning">🌅 সকালের তারকা<br><small>(Morning Star)</small></div>
+                        <div class="star-sense">
+                            <strong>অর্থ:</strong> সূর্যোদয়ের আগে পূর্ব আকাশে দেখা যায় যে উজ্জ্বল বস্তু
+                        </div>
+                        <div class="star-arrow">⬇️</div>
+                    </div>
+                    
+                    <div class="star-venus">🪐<br>শুক্রগ্রহ<br><small>(Venus)</small></div>
+                    
+                    <div class="star-path">
+                        <div class="star-name star-evening">🌇 সন্ধ্যার তারকা<br><small>(Evening Star)</small></div>
+                        <div class="star-sense">
+                            <strong>অর্থ:</strong> সূর্যাস্তের পর পশ্চিম আকাশে দেখা যায় যে উজ্জ্বল বস্তু
+                        </div>
+                        <div class="star-arrow">⬇️</div>
+                    </div>
+                </div>
+                <p style="margin-top:25px; font-size:1.1rem; color:var(--pink-700);">
+                    <strong>উপসংহার:</strong> দুটি নামের <span class="key-term">অর্থ ভিন্ন</span>, কিন্তু <span class="key-term">উল্লেখ একই</span>!
+                </p>
+            </div>
+
+            <div class="example-box">
+                <p><strong>আরেকটি উদাহরণ — ত্রিভুজের কেন্দ্র:</strong></p>
+                <p>একটি ত্রিভুজের শীর্ষবিন্দুগুলোকে a, b, c ধরা হোক।</p>
+                <ul class="styled-list">
+                    <li>"a ও b রেখার ছেদবিন্দু" — একটি অর্থ</li>
+                    <li>"b ও c রেখার ছেদবিন্দু" — অন্য অর্থ</li>
+                </ul>
+                <p style="margin-top:15px;">দুটি বাক্যের অর্থ ভিন্ন, কিন্তু উভয়ই একই বিন্দুকে (ত্রিভুজের কেন্দ্র) উল্লেখ করে!</p>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>মনে রাখবেন:</strong> অর্থ হলো বস্তুকে চিনতে বা চিহ্নিত করার উপায়। একই বস্তুকে বিভিন্ন উপায়ে উপস্থাপন করা যায়, এবং প্রতিটি উপায় একটি ভিন্ন অর্থ তৈরি করে।</p>
+            </div>
+        </section>
+        <section class="section animate-on-scroll" id="reference">
+            <h2 class="section-title">
+                <span class="section-number">৪</span>
+                <i class="fas fa-bullseye"></i>
+                উল্লেখ (Reference / Bedeutung) কী?
+            </h2>
+
+            <p><span class="key-term">উল্লেখ (Reference)</span> হলো সেই বস্তু বা বস্তুটি যাকে চিহ্নটি নির্দেশ করে। এটি চিহ্নের "লক্ষ্য" বা "বস্তুগত অস্তিত্ব"।</p>
+
+            <div class="card">
+                <div class="card-title"><i class="fas fa-link"></i> চিহ্ন → অর্থ → উল্লেখ</div>
+                <p>ফ্রেগের মতে, এই সম্পর্কটি একমুখী (one-way):</p>
+                <ul class="styled-list">
+                    <li>প্রতিটি চিহ্নের একটি নির্দিষ্ট অর্থ থাকে</li>
+                    <li>প্রতিটি অর্থের একটি নির্দিষ্ট উল্লেখ থাকে (যদি থাকে)</li>
+                    <li>কিন্তু একই উল্লেখের জন্য একাধিক চিহ্ন থাকতে পারে</li>
+                    <li>এবং একই অর্থ বিভিন্ন ভাষায় ভিন্ন চিহ্ন দ্বারা প্রকাশিত হতে পারে</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <p><strong>উদাহরণ — একই উল্লেখ, ভিন্ন চিহ্ন:</strong></p>
+                <ul class="styled-list">
+                    <li>"Morning Star" (ইংরেজি)</li>
+                    <li>"Sokak Yildizi" (তুর্কি)</li>
+                    <li>"सुबह का तारा" (হিন্দি)</li>
+                    <li>"晨星" (চীনা)</li>
+                </ul>
+                <p style="margin-top:15px;">সবগুলোর <strong>অর্থ ভিন্ন ভাষায় ভিন্ন</strong>, কিন্তু <strong>উল্লেখ একই</strong> — শুক্রগ্রহ!</p>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>গুরুত্বপূর্ণ ব্যাপার:</strong> একটি চিহ্নের অর্থ থাকতে পারে, কিন্তু উল্লেখ নাও থাকতে পারে!</p>
+                <p style="margin-top:10px;">যেমন: <strong>"পৃথিবী থেকে সবচেয়ে দূরবর্তী জ্যোতির্বিদ্যা বস্তু"</strong> — এই বাক্যটির একটি অর্থ আছে, কিন্তু আমরা জানি না এর উল্লেখ কী (যদি থাকে)।</p>
+            </div>
+        </section>
+
+        <section class="section animate-on-scroll" id="conception">
+            <h2 class="section-title">
+                <span class="section-number">৫</span>
+                <i class="fas fa-brain"></i>
+                ধারণা (Conception) বনাম অর্থ (Sense)
+            </h2>
+
+            <p>ফ্রেগ একটি গুরুত্বপূর্ণ পার্থক্য করেন — <span class="key-term">ধারণা (Conception)</span> এবং <span class="key-term">অর্থ (Sense)</span> এর মধ্যে।</p>
+
+            <table class="comparison-table">
+                <tr>
+                    <th>ধারণা (Conception)</th>
+                    <th>অর্থ (Sense)</th>
+                </tr>
+                <tr>
+                    <td>ব্যক্তিগত ও <strong>বিষয়গত (subjective)</strong></td>
+                    <td>সামাজিক ও <strong>বস্তুগত (objective)</strong></td>
+                </tr>
+                <tr>
+                    <td>একজনের ধারণা অন্যের ধারণার থেকে ভিন্ন হতে পারে</td>
+                    <td>একই অর্থ অনেকেই ধরতে পারে</td>
+                </tr>
+                <tr>
+                    <td>অন্তর্মুখী মানসিক চিত্র (internal image)</td>
+                    <td>বিচার করার বস্তুগত সামগ্রী (objective content)</td>
+                </tr>
+                <tr>
+                    <td>অনুভূতি ও স্মৃতিতে পরিপূর্ণ</td>
+                    <td>যুক্তির জন্য প্রয়োজনীয় কাঠামো</td>
+                </tr>
+            </table>
+
+            <div class="example-box">
+                <p><strong>উদাহরণ — "বুসেফালাস" (আলেকজান্ডারের ঘোড়া):</strong></p>
+                <ul class="styled-list">
+                    <li><strong>চিত্রশিল্পীর ধারণা:</strong> ঘোড়ার রঙ, আকৃতি, ভঙ্গি — দৃশ্যমান বৈশিষ্ট্য</li>
+                    <li><strong>অশ্বারোহীর ধারণা:</strong> ঘোড়ার গতি, সহনশীলতা, বশীভূত করার সহজাত প্রবণতা</li>
+                    <li><strong>প্রাণিবিদের ধারণা:</strong> জাত, বংশ, শারীরবৃত্তীয় বৈশিষ্ট্য</li>
+                </ul>
+                <p style="margin-top:15px;">তিনজনের <strong>ধারণা ভিন্ন</strong>, কিন্তু "বুসেফালাস" শব্দের <strong>অর্থ একই</strong> — আলেকজান্ডারের বিখ্যাত ঘোড়া!</p>
+            </div>
+
+            <div class="diagram">
+                <div class="diagram-title">🔭 দূরবীক্ষণ যন্ত্রের উপমা (The Telescope Analogy)</div>
+                <div class="telescope-diagram">
+                    <div class="telescope-row">
+                        <div class="telescope-item telescope-moon">
+                            <div class="telescope-label">🌙 চাঁদ নিজে</div>
+                            <div class="telescope-meaning">= <strong>উল্লেখ (Reference)</strong><br>বস্তু নিজে</div>
+                        </div>
+                        <div class="telescope-arrow">➜</div>
+                        <div class="telescope-item telescope-image">
+                            <div class="telescope-label">🔭 দূরবীক্ষণের ভেতরের প্রতিবিম্ব</div>
+                            <div class="telescope-meaning">= <strong>অর্থ (Sense)</strong><br>বস্তুগত, কিন্তু দৃষ্টিকোণ-নির্ভর</div>
+                        </div>
+                        <div class="telescope-arrow">➜</div>
+                        <div class="telescope-item telescope-retina">
+                            <div class="telescope-label">👁️ চোখের রেটিনার প্রতিবিম্ব</div>
+                            <div class="telescope-meaning">= <strong>ধারণা (Conception)</strong><br>ব্যক্তিগত ও বিষয়গত</div>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-top:20px; color:var(--pink-700);">
+                    <strong>ব্যাখ্যা:</strong> চাঁদ (উল্লেখ) সবার জন্য একই। দূরবীক্ষণের প্রতিবিম্ব (অর্থ) একই যন্ত্র ব্যবহারকারীদের জন্য একই রকম, কিন্তু চোখের রেটিনার প্রতিবিম্ব (ধারণা) প্রত্যেকের জন্য সামান্য ভিন্ন হতে পারে।
+                </p>
+            </div>
+        </section>
+
+        <section class="section animate-on-scroll">
+            <h2 class="section-title">
+                <span class="section-number">৬</span>
+                <i class="fas fa-layer-group"></i>
+                তিনটি স্তরের পার্থক্য
+            </h2>
+
+            <p>ফ্রেগ তিনটি স্তরের পার্থক্য চিহ্নিত করেন:</p>
+
+            <div class="three-levels">
+                <div class="level-box level-conception">
+                    <div class="level-label">স্তর ১</div>
+                    <div class="level-title">🧠 ধারণা</div>
+                    <div class="level-desc">ব্যক্তিগত মানসিক চিত্র<br>(Conception)</div>
+                </div>
+                <div class="arrow-down">⬇️</div>
+                <div class="level-box level-sense">
+                    <div class="level-label">স্তর ২</div>
+                    <div class="level-title">💡 অর্থ</div>
+                    <div class="level-desc">উপস্থাপনের পদ্ধতি<br>(Sense)</div>
+                </div>
+                <div class="arrow-down">⬇️</div>
+                <div class="level-box level-reference">
+                    <div class="level-label">স্তর ৩</div>
+                    <div class="level-title">🎯 উল্লেখ</div>
+                    <div class="level-desc">বাস্তব বস্তু<br>(Reference)</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><i class="fas fa-exchange-alt"></i> তিন স্তরের পার্থক্যের উদাহরণ</div>
+                <p>ধরা যাক, দুজন ব্যক্তি "আরিস্টটল" নামটি নিয়ে কথা বলছেন:</p>
+                <ul class="styled-list">
+                    <li><strong>ব্যক্তি ১-এর ধারণা:</strong> প্লেটোর শিষ্য, যিনি আলেকজান্ডারের শিক্ষক</li>
+                    <li><strong>ব্যক্তি ২-এর ধারণা:</strong> আলেকজান্ডারের শিক্ষক, যিনি স্ট্যাগিরায় জন্মগ্রহণ করেন</li>
+                    <li><strong>অর্থ (সাধারণ):</strong> প্রাচীন গ্রিক দার্শনিক, যিনি পশ্চিমা দর্শনের জনক বলে পরিচিত</li>
+                    <li><strong>উল্লেখ:</strong> ইতিহাসের সেই নির্দিষ্ট ব্যক্তি — আরিস্টটল নিজে</li>
+                </ul>
+            </div>
+        </section>
+        <section class="section animate-on-scroll" id="sentence">
+            <h2 class="section-title">
+                <span class="section-number">৭</span>
+                <i class="fas fa-comment-dots"></i>
+                সম্পূর্ণ বাক্যের অর্থ ও উল্লেখ
+            </h2>
+
+            <p>ফ্রেগ শুধু একক নাম নিয়ে থেমে থাকেননি — তিনি <strong>সম্পূর্ণ বাক্যের</strong> অর্থ ও উল্লেখ নিয়েও আলোচনা করেন।</p>
+
+            <div class="card">
+                <div class="card-title"><i class="fas fa-lightbulb"></i> বাক্যের অর্থ = চিন্তা (Thought)</div>
+                <p>ফ্রেগের মতে, একটি বাক্যের <span class="key-term">অর্থ (Sense)</span> হলো সেই <strong>চিন্তা (Thought)</strong> যা বাক্যটি প্রকাশ করে।</p>
+                <p style="margin-top:15px;">চিন্তা এখানে <strong>বিষয়গত চিন্তা প্রক্রিয়া নয়</strong>, বরং এর <strong>বস্তুগত বিষয়বস্তু</strong> — যা একাধিক ব্যক্তির সাধারণ সম্পত্তি হতে পারে।</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><i class="fas fa-bullseye"></i> বাক্যের উল্লেখ = সত্যমান (Truth Value)</div>
+                <p>ফ্রেগের সবচেয়ে বিতর্কিত এবং প্রভাবশালী দাবি — একটি বাক্যের <span class="key-term">উল্লেখ (Reference)</span> হলো এর <strong>সত্যমান (Truth Value)</strong>।</p>
+                <p style="margin-top:15px;">শুধু দুটি সত্যমান আছে:</p>
+            </div>
+
+            <div class="truth-diagram">
+                <div class="truth-box truth-true">
+                    <div class="truth-label">✅ সত্য</div>
+                    <div class="truth-desc">(The True)<br>সমস্ত সত্য বাক্যের উল্লেখ</div>
+                </div>
+                <div class="truth-box truth-false">
+                    <div class="truth-label">❌ মিথ্যা</div>
+                    <div class="truth-desc">(The False)<br>সমস্ত মিথ্যা বাক্যের উল্লেখ</div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>কেন এমন দাবি?</strong></p>
+                <p style="margin-top:10px;">যদি আমরা একটি বাক্যের কোনো অংশকে একই উল্লেখযুক্ত অন্য অংশ দিয়ে প্রতিস্থাপন করি, তবে বাক্যের সত্যমান পরিবর্তিত হয় না। এই বৈশিষ্ট্যটি শুধুমাত্র সত্যমানের ক্ষেত্রে সম্ভব।</p>
+            </div>
+
+            <div class="example-box">
+                <p><strong>উদাহরণ:</strong></p>
+                <p>"সকালের তারকা সূর্যের দ্বারা আলোকিত একটি বস্তু" — <strong>সত্য</strong></p>
+                <p>"সন্ধ্যার তারকা সূর্যের দ্বারা আলোকিত একটি বস্তু" — <strong>সত্য</strong></p>
+                <p style="margin-top:15px;">দুটি বাক্যের <strong>অর্থ ভিন্ন</strong> (ভিন্ন চিন্তা), কিন্তু <strong>উল্লেখ একই</strong> — "সত্য"!</p>
+            </div>
+
+            <div class="quote-box">
+                <p>"সত্যের প্রতি আমাদের আকাঙ্ক্ষাই (striving for truth) আমাদের অর্থ থেকে উল্লেখে এগিয়ে যেতে প্ররোচিত করে।"</p>
+            </div>
+        </section>
+
+        <section class="section animate-on-scroll">
+            <h2 class="section-title">
+                <span class="section-number">৮</span>
+                <i class="fas fa-quote-left"></i>
+                প্রত্যক্ষ ও পরোক্ষ উল্লেখ
+            </h2>
+
+            <p>ফ্রেগ দেখান যে, শব্দগুলো সবসময় তাদের স্বাভাবিক উল্লেখ নির্দেশ করে না — কখনো কখনো তারা <strong>পরোক্ষ উল্লেখ (indirect reference)</strong> ব্যবহার করে।</p>
+
+            <div class="card">
+                <div class="card-title"><i class="fas fa-comments"></i> উদ্ধৃত বাক্য (Reported Speech)</div>
+                <p>যখন আমরা কারো কথা উদ্ধৃত করি, তখন শব্দগুলো তাদের স্বাভাবিক অর্থকেই উল্লেখ করে, কিন্তু তাদের স্বাভাবিক বস্তুকে নয়।</p>
+            </div>
+
+            <div class="example-box">
+                <p><strong>উদাহরণ:</strong></p>
+                <p>"কোপার্নিকাস বিশ্বাস করতেন যে গ্রহের কক্ষপথ বৃত্তাকার।"</p>
+                <p style="margin-top:15px;">এখানে "গ্রহের কক্ষপথ বৃত্তাকার" এই বাক্যটির উল্লেখ <strong>সত্যমান নয়</strong> (কারণ এটি মিথ্যা)। এর পরোক্ষ উল্লেখ হলো <strong>সেই চিন্তাটি</strong> যা কোপার্নিকাস বিশ্বাস করতেন।</p>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>নিয়ম:</strong> পরোক্ষ উল্লেখে (indirect reference), শব্দের উল্লেখ হয়ে যায় তার স্বাভাবিক অর্থ (customary sense)।</p>
+            </div>
+
+            <table class="comparison-table">
+                <tr>
+                    <th>প্রকার</th>
+                    <th>শব্দের উল্লেখ</th>
+                    <th>বাক্যের উল্লেখ</th>
+                </tr>
+                <tr>
+                    <td><strong>প্রত্যক্ষ (Customary)</strong></td>
+                    <td>বস্তু (Object)</td>
+                    <td>সত্যমান (Truth Value)</td>
+                </tr>
+                <tr>
+                    <td><strong>পরোক্ষ (Indirect)</strong></td>
+                    <td>স্বাভাবিক অর্থ (Sense)</td>
+                    <td>চিন্তা (Thought)</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="section animate-on-scroll" id="subordinate">
+            <h2 class="section-title">
+                <span class="section-number">৯</span>
+                <i class="fas fa-code-branch"></i>
+                অধীন বাক্য (Subordinate Clauses)
+            </h2>
+
+            <p>ফ্রেগ তার রচনার শেষাংশে বিভিন্ন ধরনের অধীন বাক্য বিশ্লেষণ করেন এবং দেখান যে সব অধীন বাক্যের উল্লেখ সত্যমান নয়।</p>
+
+            <div class="card">
+                <div class="card-title"><i class="fas fa-list-ul"></i> অধীন বাক্যের প্রকারভেদ</div>
+            </div>
+
+            <div class="example-box">
+                <p><strong>১. পরোক্ষ উদ্ধৃতি (Indirect Quotation):</strong></p>
+                <p>"কোপার্নিকাস বিশ্বাস করতেন যে..."</p>
+                <p>→ অধীন বাক্যের উল্লেখ: একটি <strong>চিন্তা (Thought)</strong>, সত্যমান নয়</p>
+
+                <p style="margin-top:20px;"><strong>২. অসীম নির্দেশক (Indefinite Indicator):</strong></p>
+                <p>"যে ব্যক্তি গ্রহের কক্ষপথ উপবৃত্তাকার আবিষ্কার করেছিলেন, তিনি দারিদ্র্যে মারা গিয়েছিলেন।"</p>
+                <p>→ অধীন বাক্যের উল্লেখ: <strong>কেপলার (Kepler)</strong>, সত্যমান নয়</p>
+
+                <p style="margin-top:20px;"><strong>৩. শর্তাধীন বাক্য (Conditional):</strong></p>
+                <p>"যদি কোনো সংখ্যা ১-এর ছোট এবং ০-এর বড় হয়, তবে তার বর্গও ১-এর ছোট এবং ০-এর বড়।"</p>
+                <p>→ অধীন বাক্য একা একটি <strong>সম্পূর্ণ চিন্তা প্রকাশ করে না</strong> — সম্পূর্ণ চিন্তা তৈরি হয় মূল বাক্যের সাথে মিলে</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><i class="fas fa-exclamation-triangle"></i> কেন প্রতিস্থাপন সম্ভব নয়?</div>
+                <p>ফ্রেগ দেখান যে অধীন বাক্যগুলো সর্বদা একই সত্যমানের অন্য বাক্য দিয়ে প্রতিস্থাপনযোগ্য নয়। এর কারণ:</p>
+                <ul class="styled-list">
+                    <li><strong>(ক)</strong> অধীন বাক্যের উল্লেখ সত্যমান নয় (পরোক্ষ উল্লেখের ক্ষেত্রে)</li>
+                    <li><strong>(খ)</strong> অধীন বাক্য একটি সম্পূর্ণ চিন্তার অংশমাত্র (অসীম নির্দেশকের ক্ষেত্রে)</li>
+                    <li><strong>(গ)</strong> অধীন বাক্য একাধিক চিন্তা প্রকাশ করে (যেমন "কারণে" বাক্য)</li>
+                </ul>
+            </div>
+        </section>
+        <section class="section animate-on-scroll" id="summary">
+            <h2 class="section-title">
+                <span class="section-number">১০</span>
+                <i class="fas fa-clipboard-list"></i>
+                সারসংক্ষেপ ও মূল শিক্ষা
+            </h2>
+
+            <div class="diagram">
+                <div class="diagram-title">🌸 ফ্রেগের মূল তত্ত্ব — এক নজরে</div>
+                <div class="three-levels">
+                    <div class="level-box level-conception">
+                        <div class="level-label">চিহ্ন (Sign)</div>
+                        <div class="level-title">"সকালের তারকা"</div>
+                        <div class="level-desc">শব্দ বা নাম নিজে</div>
+                    </div>
+                    <div class="arrow-down">⬇️</div>
+                    <div class="level-box level-sense">
+                        <div class="level-label">অর্থ (Sense)</div>
+                        <div class="level-title">সূর্যোদয়ের আগে<br>পূর্ব আকাশের উজ্জ্বল বস্তু</div>
+                        <div class="level-desc">উপস্থাপনের পদ্ধতি</div>
+                    </div>
+                    <div class="arrow-down">⬇️</div>
+                    <div class="level-box level-reference">
+                        <div class="level-label">উল্লেখ (Reference)</div>
+                        <div class="level-title">🪐 শুক্রগ্রহ</div>
+                        <div class="level-desc">বাস্তব বস্তু</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><i class="fas fa-key"></i> মূল শিক্ষাগুলো</div>
+                <ul class="styled-list">
+                    <li><strong>অর্থ ও উল্লেখ পার্থক্য:</strong> একই উল্লেখ থাকতে পারে ভিন্ন ভিন্ন অর্থ</li>
+                    <li><strong>জ্ঞানগত মূল্য:</strong> "a = b" আমাদের নতুন জ্ঞান দেয় কারণ এর অর্থ "a = a" থেকে ভিন্ন</li>
+                    <li><strong>বাক্যের উল্লেখ:</strong> সম্পূর্ণ বাক্যের উল্লেখ হলো এর সত্যমান (সত্য অথবা মিথ্যা)</li>
+                    <li><strong>চিন্তার বস্তুগততা:</strong> চিন্তা বিষয়গত মনের ক্রিয়া নয়, বরং বস্তুগত বিষয়বস্তু</li>
+                    <li><strong>পরোক্ষ উল্লেখ:</strong> উদ্ধৃত বাক্যে শব্দগুলো তাদের স্বাভাবিক অর্থকেই উল্লেখ করে</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>দর্শনে প্রভাব:</strong> ফ্রেগের এই তত্ত্ব আধুনিক ভাষাতাত্ত্বিক দর্শনের ভিত্তি স্থাপন করে। রাসেল, Wittgenstein, কার্নাপ, ক্রিপকে — সকলেই এই তত্ত্বের উপর নির্মাণ করেছেন। বার্ত্রান্ড রাসেলের <strong>"On Denoting"</strong> (১৯০৫) সরাসরি ফ্রেগের সাথে সংলাপে রচিত।</p>
+            </div>
+
+            <div class="quote-box">
+                <p>"আমরা কেবল অর্থ নিয়ে সন্তুষ্ট হই না, উল্লেখ জানতে চাই — কারণ সত্যের প্রতি আমাদের তাড়না আমাদের অর্থ থেকে উল্লেখে নিয়ে যায়।"</p>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="footer">
+        <h2>নিজামউদ্দিন শেখ</h2>
+        <p class="dept">দর্শন বিভাগ</p>
+        <p class="uni">বিশ্ব ভারতী</p>
+        <div class="heart">💖</div>
+    </div>
+
+    <script>
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.width = (Math.random() * 15 + 5) + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

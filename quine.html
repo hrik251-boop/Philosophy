@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>দুটি ডগমা — কোয়াইনের যুক্তিবিচার</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Hind+Siliguri:wght@300;400;500;600;700&family=Baskervville:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#10131c;
+    --panel:#171c29;
+    --panel-2:#1e2434;
+    --thread:#2a3145;
+    --bone:#eae6da;
+    --muted:#93a0b8;
+    --amber:#e2a856;
+    --amber-soft:#e2a85622;
+    --teal:#5fd9c4;
+    --teal-soft:#5fd9c422;
+    --rose:#d97a86;
+    --rose-soft:#d97a8622;
+    --serif:'Tiro Bangla','Baskervville',serif;
+    --sans:'Hind Siliguri',sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--bone);
+    font-family:var(--sans);
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--amber);color:#10131c;}
+
+  /* ---------- background weave ---------- */
+  .weave-bg{
+    position:fixed; inset:0; z-index:0; opacity:.35; pointer-events:none;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; min-height:100vh; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; padding:40px 20px;
+    overflow:hidden;
+  }
+  .hero svg.threads{position:absolute; inset:0; width:100%; height:100%; z-index:0;}
+  .hero svg.threads line{
+    stroke:var(--thread); stroke-width:1; opacity:0;
+    animation:thread-in 2.4s ease forwards;
+  }
+  .hero svg.threads circle{
+    fill:var(--amber); opacity:0; animation:node-in 1.6s ease forwards;
+  }
+  @keyframes thread-in{ to{opacity:.55;} }
+  @keyframes node-in{ to{opacity:.9;} }
+
+  .eyebrow{
+    position:relative; z-index:1;
+    font-family:var(--sans); letter-spacing:.35em; text-transform:uppercase;
+    font-size:.72rem; color:var(--teal); margin-bottom:22px; font-weight:600;
+    opacity:0; animation:fade-up 1s ease .2s forwards;
+  }
+  .hero h1{
+    position:relative; z-index:1;
+    font-family:var(--serif); font-weight:700;
+    font-size:clamp(2.4rem,7vw,5rem); margin:0 0 18px; color:var(--bone);
+    opacity:0; animation:fade-up 1s ease .4s forwards;
+    text-shadow:0 0 40px rgba(226,168,86,.15);
+  }
+  .hero .subhead{
+    position:relative; z-index:1;
+    font-family:var(--serif); font-style:italic; font-size:clamp(1.05rem,2.4vw,1.4rem);
+    color:var(--muted); max-width:640px; margin:0 0 30px;
+    opacity:0; animation:fade-up 1s ease .6s forwards;
+  }
+  .hero .byline{
+    position:relative; z-index:1;
+    font-size:.95rem; color:var(--muted);
+    opacity:0; animation:fade-up 1s ease .8s forwards;
+  }
+  .hero .byline b{color:var(--amber); font-weight:600;}
+  @keyframes fade-up{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);} }
+
+  .scroll-cue{
+    position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+    z-index:1; width:22px; height:36px; border:2px solid var(--thread);
+    border-radius:14px; opacity:0; animation:fade-up 1s ease 1.2s forwards;
+  }
+  .scroll-cue::after{
+    content:''; position:absolute; top:6px; left:50%; width:4px; height:8px;
+    background:var(--amber); border-radius:2px; transform:translateX(-50%);
+    animation:cue-move 1.8s ease-in-out infinite;
+  }
+  @keyframes cue-move{ 0%,100%{top:6px; opacity:1;} 60%{top:18px; opacity:0;} }
+
+  /* ---------- LAYOUT ---------- */
+  .wrap{position:relative; z-index:1; max-width:900px; margin:0 auto; padding:0 24px 120px;}
+
+  .toc{
+    position:sticky; top:0; z-index:5; background:linear-gradient(var(--ink) 78%, transparent);
+    padding:16px 0 22px; margin-bottom:10px; overflow-x:auto; white-space:nowrap;
+    scrollbar-width:none;
+  }
+  .toc::-webkit-scrollbar{display:none;}
+  .toc-inner{display:inline-flex; gap:8px;}
+  .toc a{
+    display:inline-block; font-size:.78rem; color:var(--muted); text-decoration:none;
+    padding:7px 14px; border:1px solid var(--thread); border-radius:999px;
+    transition:.25s; font-weight:500;
+  }
+  .toc a:hover{color:var(--amber); border-color:var(--amber);}
+
+  section{padding:70px 0 10px; opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease;}
+  section.in-view{opacity:1; transform:translateY(0);}
+
+  .kicker{
+    display:flex; align-items:center; gap:12px; margin-bottom:14px;
+  }
+  .kicker .num{
+    font-family:var(--serif); font-size:1rem; color:var(--ink); background:var(--amber);
+    width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-weight:700; flex-shrink:0;
+  }
+  .kicker span.tag{
+    font-size:.72rem; letter-spacing:.25em; text-transform:uppercase; color:var(--teal); font-weight:600;
+  }
+  h2.title{
+    font-family:var(--serif); font-size:clamp(1.6rem,4vw,2.3rem); margin:4px 0 22px; color:var(--bone);
+    font-weight:700;
+  }
+  h3.sub{
+    font-family:var(--serif); font-size:1.25rem; color:var(--amber); margin:34px 0 12px; font-weight:700;
+  }
+  p{color:#d8d4c8; font-size:1.03rem; margin:0 0 16px;}
+  p.lead{font-size:1.12rem; color:var(--bone);}
+  strong{color:var(--amber); font-weight:600;}
+  em.term{color:var(--teal); font-style:normal; font-weight:600;}
+
+  /* intro dogma cards */
+  .dogma-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:26px 0 10px;}
+  @media(max-width:720px){.dogma-grid{grid-template-columns:1fr;}}
+  .dogma-card{
+    background:var(--panel); border:1px solid var(--thread); border-radius:16px; padding:26px;
+    position:relative; overflow:hidden;
+  }
+  .dogma-card::before{
+    content:''; position:absolute; top:0; left:0; width:4px; height:100%;
+  }
+  .dogma-card.d1::before{background:var(--amber);}
+  .dogma-card.d2::before{background:var(--rose);}
+  .dogma-card .dg-label{font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; font-weight:700; margin-bottom:10px;}
+  .dogma-card.d1 .dg-label{color:var(--amber);}
+  .dogma-card.d2 .dg-label{color:var(--rose);}
+  .dogma-card h4{font-family:var(--serif); font-size:1.2rem; margin:0 0 10px; color:var(--bone);}
+  .dogma-card p{font-size:.95rem; margin:0;}
+
+  /* example box */
+  .example{
+    background:var(--teal-soft); border:1px solid #5fd9c455; border-radius:12px;
+    padding:16px 20px; margin:16px 0; font-size:.96rem;
+  }
+  .example .ex-label{color:var(--teal); font-weight:700; font-size:.75rem; letter-spacing:.15em; text-transform:uppercase; margin-bottom:6px; display:block;}
+
+  .key-point{
+    background:var(--amber-soft); border-left:3px solid var(--amber); border-radius:8px;
+    padding:14px 18px; margin:20px 0; font-family:var(--serif); font-style:italic; font-size:1.02rem; color:var(--bone);
+  }
+
+  .warn{
+    background:var(--rose-soft); border:1px solid #d97a8655; border-radius:12px;
+    padding:16px 20px; margin:16px 0; font-size:.95rem;
+  }
+  .warn .w-label{color:var(--rose); font-weight:700; font-size:.75rem; letter-spacing:.15em; text-transform:uppercase; margin-bottom:6px; display:block;}
+
+  /* accordion */
+  .acc{border:1px solid var(--thread); border-radius:14px; margin:14px 0; background:var(--panel); overflow:hidden;}
+  .acc-head{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:18px 22px; cursor:pointer; user-select:none;
+  }
+  .acc-head h4{font-family:var(--serif); font-size:1.08rem; color:var(--bone); margin:0; font-weight:700;}
+  .acc-head .plus{
+    width:26px; height:26px; border-radius:50%; border:1px solid var(--amber); position:relative; flex-shrink:0;
+    transition:.3s;
+  }
+  .acc-head .plus::before, .acc-head .plus::after{
+    content:''; position:absolute; background:var(--amber); top:50%; left:50%; transform:translate(-50%,-50%);
+  }
+  .acc-head .plus::before{width:10px; height:2px;}
+  .acc-head .plus::after{width:2px; height:10px; transition:.3s;}
+  .acc.open .plus::after{transform:translate(-50%,-50%) rotate(90deg); opacity:0;}
+  .acc-body{max-height:0; overflow:hidden; transition:max-height .5s ease;}
+  .acc-body-inner{padding:0 22px 22px;}
+  .acc.open .acc-body{max-height:2600px;}
+
+  /* timeline for step-like structure */
+  .steps{border-left:2px solid var(--thread); margin:20px 0 20px 10px; padding-left:26px;}
+  .step{position:relative; margin-bottom:22px;}
+  .step::before{
+    content:''; position:absolute; left:-32px; top:6px; width:10px; height:10px; border-radius:50%;
+    background:var(--teal); box-shadow:0 0 0 4px var(--teal-soft);
+  }
+  .step h5{font-family:var(--serif); color:var(--teal); margin:0 0 6px; font-size:1.02rem;}
+  .step p{margin:0; font-size:.95rem;}
+
+  /* web of belief interactive */
+  .web-wrap{
+    background:radial-gradient(circle at 50% 50%, #1a2032 0%, #10131c 75%);
+    border:1px solid var(--thread); border-radius:20px; padding:20px; margin:26px 0;
+  }
+  .web-hint{text-align:center; font-size:.85rem; color:var(--muted); margin-bottom:6px;}
+  .web-hint b{color:var(--amber);}
+  svg#webSvg{width:100%; height:auto; display:block;}
+  #webSvg .edge{stroke:var(--thread); stroke-width:1.4; fill:none; transition:stroke .3s;}
+  #webSvg .edge.pulse{stroke:var(--amber); stroke-width:2.2;}
+  #webSvg .node circle{fill:var(--panel-2); stroke:var(--thread); stroke-width:1.6; cursor:pointer; transition:.3s;}
+  #webSvg .node.periphery circle{stroke:var(--teal);}
+  #webSvg .node.center circle{stroke:var(--rose); fill:#241722;}
+  #webSvg .node text{fill:var(--muted); font-size:9px; font-family:var(--sans); pointer-events:none;}
+  #webSvg .node.active circle{fill:var(--amber); stroke:var(--amber);}
+  #webSvg .node.lit circle{fill:var(--amber-soft); stroke:var(--amber);}
+  #webSvg .node:hover circle{stroke:var(--amber);}
+
+  /* legacy grid */
+  .legacy-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0;}
+  @media(max-width:720px){.legacy-grid{grid-template-columns:1fr;}}
+  .legacy-item{background:var(--panel); border:1px solid var(--thread); border-radius:12px; padding:18px 20px;}
+  .legacy-item h5{font-family:var(--serif); color:var(--teal); margin:0 0 8px; font-size:1rem;}
+  .legacy-item p{font-size:.92rem; margin:0;}
+
+  /* footer */
+  footer{
+    position:relative; z-index:1; text-align:center; padding:60px 20px 50px; border-top:1px solid var(--thread);
+    margin-top:40px;
+  }
+  footer .fline{width:60px; height:2px; background:var(--amber); margin:0 auto 22px;}
+  footer .credit{font-family:var(--serif); font-size:1.15rem; color:var(--bone);}
+  footer .credit b{color:var(--amber);}
+  footer .sub{font-size:.85rem; color:var(--muted); margin-top:8px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<canvas class="weave-bg" id="bgCanvas"></canvas>
+
+<!-- ================= HERO ================= -->
+<section class="hero" style="opacity:1; transform:none;">
+  <svg class="threads" id="heroThreads"></svg>
+  <div class="eyebrow">W. V. O. Quine · 1951</div>
+  <h1>দুটি ডগমা</h1>
+  <div class="subhead">অভিজ্ঞতাবাদের দুটি ভিত্তি-বিশ্বাস, আর কোয়াইনের নিরলস প্রশ্ন — <br>এই দুটোই কি সত্যিই সত্য?</div>
+  <div class="byline">টু ডগমাস অফ এম্পিরিসিজম — একটি সহজবোধ্য বাংলা পাঠ, উদাহরণ ও চিত্র সহ<br>প্রস্তুতকারী: <b>নিজামউদ্দিন</b></div>
+  <div class="scroll-cue"></div>
+</section>
+
+<div class="wrap">
+
+  <nav class="toc">
+    <div class="toc-inner">
+      <a href="#intro">ভূমিকা</a>
+      <a href="#ch1">১. Analyticity-র পটভূমি</a>
+      <a href="#ch2">২. Definition</a>
+      <a href="#ch3">৩. Interchangeability</a>
+      <a href="#ch4">৪. Semantical Rules</a>
+      <a href="#ch5">৫. Reductionism</a>
+      <a href="#ch6">৬. জালবিশ্ব</a>
+      <a href="#legacy">তাৎপর্য</a>
+    </div>
+  </nav>
+
+  <!-- ================= INTRO ================= -->
+  <section id="intro">
+    <div class="kicker"><div class="num">০</div><span class="tag">ভূমিকা</span></div>
+    <h2 class="title">দুটি ডগমা আসলে কী?</h2>
+    <p class="lead">১৯৫০ সালের দিকের দর্শনে "অভিজ্ঞতাবাদ" (empiricism) নামে যে ধারা প্রবল ছিল, তার ভিত্তি ছিল দুটি বিশ্বাস। কোয়াইন এই প্রবন্ধে বলছেন — দুটো বিশ্বাসই আসলে <em class="term">ডগমা</em>, অর্থাৎ না-যাচাই-করা, প্রায় ধর্মীয় বিশ্বাসের মতো গ্রহণ করা কিছু। কোনোটাই যুক্তির কষ্টিপাথরে টেকে না।</p>
+
+    <div class="dogma-grid">
+      <div class="dogma-card d1">
+        <div class="dg-label">ডগমা ১</div>
+        <h4>Analytic–Synthetic বিভাজন</h4>
+        <p>বিশ্বাস করা হয় — কিছু বাক্য <em class="term">বিশ্লেষণাত্মক (analytic)</em>, মানে শুধু শব্দের অর্থের কারণেই সত্য, বাস্তব জগৎ না দেখেও বোঝা যায়। আর কিছু বাক্য <em class="term">সংশ্লেষণাত্মক (synthetic)</em>, মানে সত্য কিনা জানতে বাস্তব জগৎ পরীক্ষা করতে হয়। যেমন — "সব ব্যাচেলর অবিবাহিত" বনাম "আজ বৃষ্টি হচ্ছে"। কোয়াইন বলছেন, এই স্পষ্ট রেখাটাই আসলে টানা যায় না।</p>
+      </div>
+      <div class="dogma-card d2">
+        <div class="dg-label">ডগমা ২</div>
+        <h4>Reductionism (নির্বীজীকরণবাদ)</h4>
+        <p>বিশ্বাস করা হয় — প্রতিটি অর্থপূর্ণ বাক্যকে, একটি একটি করে আলাদাভাবে, খাঁটি ইন্দ্রিয়-অভিজ্ঞতার ভাষায় অনুবাদ করা সম্ভব। অর্থাৎ প্রতিটি বাক্যের নিজস্ব, নির্দিষ্ট একটি "প্রমাণের পথ" আছে ইন্দ্রিয়ের কাছে। কোয়াইন দেখান — বাক্য এভাবে একা একা দুনিয়ার মুখোমুখি হয় না, বরং দল বেঁধে।</p>
+      </div>
+    </div>
+
+    <p>মজার ব্যাপার হলো, প্রবন্ধের শেষে কোয়াইন দেখান যে এই দুটো ডগমা আসলে <strong>একই শিকড় থেকে</strong> উঠেছে। একটাকে ভুল প্রমাণ করলে অন্যটাও ভেঙে পড়ে। নিচে ধাপে ধাপে পুরো যুক্তিটা দেখা যাক।</p>
+  </section>
+
+  <!-- ================= CHAPTER 1 ================= -->
+  <section id="ch1">
+    <div class="kicker"><div class="num">১</div><span class="tag">Section I</span></div>
+    <h2 class="title">Analyticity-র পটভূমি — অর্থ বনাম নির্দেশ</h2>
+
+    <p>কোয়াইন প্রথমে ইতিহাস দেখান — হিউমের "ধারণার সম্পর্ক" বনাম "ঘটনার সত্য", লাইবনিজের "যুক্তির সত্য" বনাম "ঘটনার সত্য", আর শেষে কান্টের analytic/synthetic। কান্ট বলেছিলেন, analytic বাক্য হলো যেখানে predicate-টা subject-এর ধারণার মধ্যেই "লুকানো" থাকে। কোয়াইন বলছেন এই "লুকানো থাকা" কথাটা রূপক মাত্র, স্পষ্ট কিছু না।</p>
+
+    <h3 class="sub">অর্থ (Meaning) কখনোই নির্দেশ (Naming) নয়</h3>
+    <p>এখানেই কোয়াইনের প্রথম গুরুত্বপূর্ণ পার্থক্য। একটা শব্দ কাকে "নির্দেশ" করছে (reference/naming), আর তার "অর্থ" (meaning) কী — এই দুটো এক জিনিস না। দুটো ভিন্ন শব্দ একই জিনিসকে নির্দেশ করতে পারে অথচ অর্থে আলাদা থাকতে পারে।</p>
+
+    <div class="example">
+      <span class="ex-label">উদাহরণ — সন্ধ্যাতারা ও শুকতারা</span>
+      "সন্ধ্যাতারা" (Evening Star) আর "শুকতারা" (Morning Star) — দুটো শব্দই আসলে শুক্র গ্রহকে নির্দেশ করে। কিন্তু এই দুটো শব্দ যদি অর্থেও অভিন্ন হতো, তাহলে "সন্ধ্যাতারা = শুকতারা" কথাটা নিছক শব্দের অর্থ দেখেই সত্য বলে বোঝা যেত। বাস্তবে এটা জানতে জ্যোতির্বিজ্ঞানীদের পর্যবেক্ষণ লেগেছিল! তাই নির্দেশ এক হলেও অর্থ আলাদা।
+    </div>
+
+    <div class="example">
+      <span class="ex-label">উদাহরণ — স্কট ও ওয়েভার্লির লেখক</span>
+      "স্কট" আর "ওয়েভার্লি উপন্যাসের লেখক" — একই মানুষকে বোঝায়। কিন্তু রাজা চতুর্থ জর্জ শুধু শব্দ দুটোর অর্থ চিন্তা করে বুঝতে পারতেন না যে এরা একই ব্যক্তি — সেটা জানতে বাস্তব তথ্য দরকার ছিল।
+    </div>
+
+    <p>একইভাবে সাধারণ পদ (general term)-এর ক্ষেত্রেও অর্থ আর <em class="term">বিস্তৃতি (extension)</em> — অর্থাৎ যাদের ওপর পদটা প্রযোজ্য তাদের সমষ্টি — এক নয়।</p>
+
+    <div class="example">
+      <span class="ex-label">উদাহরণ — হৃৎপিণ্ড ও বৃক্ক</span>
+      "হৃৎপিণ্ডওয়ালা প্রাণী" আর "বৃক্কওয়ালা প্রাণী" — বাস্তবে প্রায় একই প্রাণীদের বোঝায় (extension এক), কিন্তু দুটো পদের অর্থ সম্পূর্ণ আলাদা। এই মিলটা নিছক জৈবিক তথ্যের কাকতাল, অর্থের মিল না।
+    </div>
+
+    <h3 class="sub">Analytic বাক্যের দুই শ্রেণি</h3>
+    <div class="steps">
+      <div class="step">
+        <h5>শ্রেণি ১ — যুক্তিগতভাবে সত্য (Logical Truth)</h5>
+        <p>যেমন — "কোনো অবিবাহিত পুরুষ বিবাহিত নয়।" এই বাক্যে 'পুরুষ' আর 'বিবাহিত' শব্দের জায়গায় অন্য যা-ই বসান, বাক্যটা সবসময় সত্য থাকে, শুধু 'যদি', 'এবং', 'না' — এই যৌক্তিক অব্যয়গুলোর গঠনের কারণে।</p>
+      </div>
+      <div class="step">
+        <h5>শ্রেণি ২ — সমার্থকতার ওপর নির্ভরশীল</h5>
+        <p>যেমন — "কোনো ব্যাচেলর বিবাহিত নয়।" এটাকে শ্রেণি ১-এ পরিণত করতে 'ব্যাচেলর'-এর জায়গায় তার সমার্থক শব্দ 'অবিবাহিত পুরুষ' বসাতে হয়। সমস্যা হলো — "সমার্থক" (synonymous) কথাটার মানে কী, সেটাই তো এখনো অস্পষ্ট!</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-head" onclick="toggleAcc(this)">
+        <h4>Carnap-এর State-Description তত্ত্ব — এবং কেন সেটা যথেষ্ট নয়</h4>
+        <div class="plus"></div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <p>কার্নাপ চেষ্টা করেছিলেন — একটা ভাষার প্রতিটি মৌলিক বাক্যকে সত্য/মিথ্যা মান বসিয়ে একটা "state-description" (অবস্থা-বর্ণনা) তৈরি করে, যে বাক্য সব state-description-এ সত্য থাকে তাকেই analytic বলা। এটা অনেকটা লাইবনিজের "সব সম্ভাব্য জগতে সত্য" কথাটার আধুনিক রূপ।</p>
+        <div class="warn">
+          <span class="w-label">সমস্যা</span>
+          এই পদ্ধতি তখনই কাজ করে যখন ভাষার মৌলিক বাক্যগুলো একে অপর থেকে সম্পূর্ণ স্বাধীন। কিন্তু 'ব্যাচেলর' আর 'অবিবাহিত' তো স্বাধীন নয় — এরা সমার্থক। তাই এই পদ্ধতি আসলে শুধু শ্রেণি ১ (যুক্তিগত সত্য)-কেই ব্যাখ্যা করে, শ্রেণি ২-এর আসল সমস্যাটা এড়িয়ে যায়।
+        </div>
+      </div></div>
+    </div>
+
+    <div class="key-point">"কান্টের যুক্তির মধ্যে যা প্রকৃত ইঙ্গিত, তা হলো — analytic বাক্য সেটাই যা অর্থের কারণে সত্য, ঘটনার ওপর নির্ভর না করেই। কিন্তু 'অর্থ' জিনিসটাই তো এখনো পরিষ্কার নয়।"</div>
+  </section>
+
+  <!-- ================= CHAPTER 2 ================= -->
+  <section id="ch2">
+    <div class="kicker"><div class="num">২</div><span class="tag">Section II</span></div>
+    <h2 class="title">সংজ্ঞা (Definition) কি সমার্থকতা ব্যাখ্যা করতে পারে?</h2>
+    <p class="lead">অনেকে ভাবেন — শ্রেণি ২-এর analytic বাক্য আসলে <em class="term">সংজ্ঞা</em> দিয়ে ব্যাখ্যা করা যায়: 'ব্যাচেলর' মানেই তো 'অবিবাহিত পুরুষ' — এটা তো একটা সংজ্ঞা! কোয়াইন প্রশ্ন তোলেন — কিন্তু এই সংজ্ঞাটা এলো কোথা থেকে?</p>
+
+    <div class="steps">
+      <div class="step">
+        <h5>অভিধানকার শুধু রিপোর্ট করেন</h5>
+        <p>অভিধানকার (lexicographer) একজন অভিজ্ঞতাবাদী বিজ্ঞানীর মতো — তিনি আগে থেকেই মানুষের ভাষা-ব্যবহারে যে সমার্থকতা আছে, তা লক্ষ করে লিখে রাখেন। তিনি সমার্থকতা <em class="term">তৈরি</em> করেন না, শুধু <em class="term">রিপোর্ট</em> করেন। তাই অভিধানকে "প্রমাণ" হিসেবে ব্যবহার করা মানে ঘোড়ার আগে গাড়ি জোতা।</p>
+      </div>
+      <div class="step">
+        <h5>Explication (ব্যাখ্যা-সংজ্ঞা)</h5>
+        <p>দার্শনিকরা মাঝে মাঝে একটা শব্দের অর্থ পরিমার্জন করে আরও সুনির্দিষ্ট করেন। কিন্তু এটাও পুরনো, প্রচলিত ব্যবহারের কিছু "নিরাপদ প্রসঙ্গ"-এর ওপর ভিত্তি করেই করা হয় — অর্থাৎ আগে থেকেই কিছু সমার্থকতা ধরে নেওয়া হচ্ছে।</p>
+      </div>
+      <div class="step">
+        <h5>শুধু সংক্ষিপ্তকরণ (Abbreviation)</h5>
+        <p>একমাত্র একটা জায়গায় সত্যিকারের নতুন সমার্থকতা তৈরি হয় — যখন কেউ নিছক সংক্ষেপে লেখার জন্য একটা নতুন চিহ্ন তৈরি করেন (যেমন কোনো জটিল রাশিকে একটা প্রতীক দিয়ে বদলানো)। এখানে সমার্থকতা সংজ্ঞা থেকেই জন্ম নেয়, কারণ চিহ্নটা সেই উদ্দেশ্যেই বানানো হয়েছে।</p>
+      </div>
+    </div>
+
+    <div class="warn">
+      <span class="w-label">উপসংহার</span>
+      সংক্ষিপ্তকরণ বাদে, বাকি সব ধরনের সংজ্ঞাই আসলে <strong>আগে থেকে থাকা সমার্থকতার ওপর নির্ভরশীল</strong> — সেটা ব্যাখ্যা করে না, বরং তার ওপর দাঁড়িয়ে থাকে। তাই "সংজ্ঞা দিয়ে বোঝাব" বলাটা আসলে বৃত্তচক্র (circular) — সমার্থকতা দিয়েই সংজ্ঞা বোঝা যাচ্ছে, উল্টোটা নয়।
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 3 ================= -->
+  <section id="ch3">
+    <div class="kicker"><div class="num">৩</div><span class="tag">Section III</span></div>
+    <h2 class="title">Interchangeability Salva Veritate — বদল করলেও সত্য অক্ষত থাকা</h2>
+    <p class="lead">পরের প্রস্তাব: দুটো শব্দ সমার্থক মানে — যেকোনো বাক্যে একটার জায়গায় আরেকটা বসালে বাক্যের সত্যমূল্য বদলায় না। লাইবনিজের ভাষায় — <em class="term">salva veritate</em> (সত্য অক্ষত রেখে) বদলযোগ্য।</p>
+
+    <div class="acc">
+      <div class="acc-head" onclick="toggleAcc(this)">
+        <h4>প্রথম বাধা — শব্দের টুকরোর সমস্যা</h4>
+        <div class="plus"></div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <div class="example>
+        <span class="ex-label">উদাহরণ</span>
+          'bachelor' আর 'unmarried man' সব জায়গায় বদলযোগ্য নয়। যেমন 'bachelor of arts' (স্নাতক ডিগ্রি)-তে 'bachelor'-এর জায়গায় 'unmarried man' বসালে অর্থহীন হয়ে যায়। আবার উদ্ধৃতিচিহ্নের ভেতরে — "'Bachelor' শব্দে দশটির কম অক্ষর আছে" — এখানেও বদল করলে বাক্যটা মিথ্যা হয়ে যাবে (কারণ 'unmarried man'-এ অক্ষর বেশি)।
+        </div>
+        <p>এই সমস্যা এড়াতে বলা যায় — এই বদল শুধু "সম্পূর্ণ শব্দ" হিসেবে প্রযোজ্য হবে, শব্দের টুকরোয় নয়। কিন্তু তাতে "শব্দ" ধারণাটাই আবার নতুন করে স্পষ্ট করতে হয়।</p>
+      </div></div>
+    </div>
+
+    <h3 class="sub">Extensional ভাষায় এই শর্ত যথেষ্ট নয়</h3>
+    <p>কোয়াইন দেখান — যদি ভাষাটা <em class="term">extensional</em> হয় (অর্থাৎ যে দুটো পদ একই জিনিসের ওপর সত্য, তারা সবসময় বদলযোগ্য), তাহলে নিছক বদলযোগ্যতা প্রমাণ করে না যে দুটো শব্দ প্রকৃত অর্থেও এক। কারণ, আগেই দেখা "হৃৎপিণ্ড/বৃক্ক" উদাহরণে — এই দুটো পদও এমন ভাষায় বদলযোগ্য হতে পারে, অথচ তারা মোটেও সমার্থক নয়, নিছক কাকতালীয়ভাবে একই প্রাণীদের ওপর প্রযোজ্য।</p>
+
+    <div class="key-point">"বদলযোগ্যতা যদি সত্যিকারের সমার্থকতা প্রমাণ করতে হয়, তাহলে ভাষায় 'necessarily' (অবশ্যম্ভাবীভাবে) শব্দটা লাগবে। কিন্তু 'necessarily' বোঝারই তো আগে 'analytic' বোঝা দরকার — তাই যুক্তিটা নিজের লেজ কামড়াচ্ছে।"</div>
+
+    <p>কোয়াইন এই বৃত্তাকার সমস্যাটাকে বলেন — মহাকাশে আঁকা একটা <strong>বদ্ধ রেখা (closed curve)</strong>-র মতো। যেখান থেকেই শুরু করুন না কেন, ঘুরে আবার সেই একই অব্যাখ্যাত বিন্দুতে ফিরে আসতে হয়।</p>
+  </section>
+
+  <!-- ================= CHAPTER 4 ================= -->
+  <section id="ch4">
+    <div class="kicker"><div class="num">৪</div><span class="tag">Section IV</span></div>
+    <h2 class="title">কৃত্রিম ভাষা ও Semantical Rules — শেষ চেষ্টা, তবু ব্যর্থ</h2>
+    <p class="lead">কেউ কেউ বলেন — স্বাভাবিক ভাষা অস্পষ্ট, তাই সমস্যা হচ্ছে। যদি একটা সুনির্দিষ্ট কৃত্রিম ভাষা (artificial language) তৈরি করা যায়, স্পষ্ট "semantical rules" (অর্থবিধি) সহ, তাহলে analytic/synthetic ভাগ পরিষ্কার হয়ে যাবে। কোয়াইন দেখান — এটাও ভুল আশা।</p>
+
+    <div class="steps">
+      <div class="step">
+        <h5>রুল যদি সরাসরি বলে "এগুলো analytic"</h5>
+        <p>তাহলে সেই রুলেই তো 'analytic' শব্দটা আছে — যেটা আমরা এখনো বুঝিনি! রুলটা শুধু বলছে কোন বাক্যগুলোকে 'analytic' নাম দেওয়া হচ্ছে, কিন্তু 'analytic' নামটার মানে কী তা বলছে না।</p>
+      </div>
+      <div class="step">
+        <h5>রুল যদি বলে শুধু "এগুলো সত্য" (Rule of Truth)</h5>
+        <p>এটা তুলনামূলক পরিষ্কার — কারণ 'সত্য' শব্দে সমস্যা কম। কিন্তু তাহলে এখন প্রশ্ন হলো — "semantical rule" বলতে কী বোঝায়? যেকোনো সত্য বাক্যের তালিকাকেই তো "নিয়ম" বলা যায় না, তাহলে সব সত্য বাক্যই 'analytic' হয়ে যাবে!</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-head" onclick="toggleAcc(this)">
+        <h4>Postulate-এর সাথে তুলনা</h4>
+        <div class="plus"></div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <p>কোয়াইন একটা চমৎকার তুলনা দেন — "postulate" (স্বীকার্য) শব্দটাও ঠিক এইরকম আপেক্ষিক। একটা নির্দিষ্ট স্বীকার্য-তালিকার সাপেক্ষে বলা যায় কোনটা postulate। কিন্তু নিছক একটা ভাষা দেওয়া থাকলে, তার কোন সত্য বাক্যগুলো "postulate" — এই প্রশ্নটাই অর্থহীন, ঠিক যেমন জিজ্ঞেস করা অর্থহীন — "ওহাইও রাজ্যের কোন বিন্দুগুলো শুরুর বিন্দু?" — postulate কোনো অন্তর্নিহিত বৈশিষ্ট্য নয়, শুধু আমাদের বেছে নেওয়ার ব্যাপার। ঠিক তেমনি 'semantical rule' নামটাও শুধু পাতার মাথায় লেখা একটা হেডিং, তার বেশি কিছু না।</p>
+      </div></div>
+    </div>
+
+    <div class="key-point">"কৃত্রিম ভাষায় গিয়েও লাভ নেই — 'S is analytic for L' কথাটা বোঝার সমস্যা প্রাকৃতিক ভাষার মতোই একরকম কঠিন থেকে যায়, ভাষাটা যত সুনির্দিষ্টই হোক না কেন।"</div>
+
+    <p>শেষে কোয়াইন সরাসরি বলেন — analytic ও synthetic-এর মধ্যে সীমারেখা টানার এই পুরো প্রকল্পটাই একটা <strong>"অনভিজ্ঞতামূলক ডগমা" (unempirical dogma)</strong> — একটা <strong>অধিবিদ্যক বিশ্বাসের প্রবন্ধ (metaphysical article of faith)</strong>, বৈজ্ঞানিক আবিষ্কার নয়।</p>
+  </section>
+
+  <!-- ================= CHAPTER 5 ================= -->
+  <section id="ch5">
+    <div class="kicker"><div class="num">৫</div><span class="tag">Section V</span></div>
+    <h2 class="title">Verification Theory ও Reductionism — দ্বিতীয় ডগমার পতন</h2>
+
+    <p class="lead">এবার কোয়াইন দ্বিতীয় ডগমায় ফেরেন। <em class="term">Verification Theory of Meaning</em> বলে — একটা বাক্যের অর্থ হলো তাকে অভিজ্ঞতা দিয়ে যাচাই করার পদ্ধতি। আর analytic বাক্য হলো সেই বিশেষ সীমাস্থ অবস্থা, যা যা-ই ঘটুক না কেন সবসময় যাচাই হয়ে যায়।</p>
+
+    <h3 class="sub">Radical Reductionism — লক ও হিউম থেকে কার্নাপ</h3>
+    <p>লক আর হিউম বিশ্বাস করতেন — প্রতিটি ধারণা (idea) হয় সরাসরি ইন্দ্রিয়-অভিজ্ঞতা থেকে আসে, নয়তো তেমন ধারণা দিয়ে গঠিত। এই ধারণাকেই <em class="term">radical reductionism</em> বলা হয় — প্রতিটি অর্থপূর্ণ বাক্যকে (একে একে) খাঁটি ইন্দ্রিয়-অভিজ্ঞতার ভাষায় অনুবাদ করা সম্ভব।</p>
+
+    <div class="acc">
+      <div class="acc-head" onclick="toggleAcc(this)">
+        <h4>কার্নাপের Aufbau প্রকল্প — সবচেয়ে গুরুত্বপূর্ণ প্রচেষ্টা</h4>
+        <div class="plus"></div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <p>রুডলফ কার্নাপ তাঁর <em>Der logische Aufbau der Welt</em> বইয়ে সত্যিকারের চেষ্টা করেছিলেন — যুক্তি ও গণিতের সাহায্যে একটা sense-data (ইন্দ্রিয়-উপাত্ত) ভাষা থেকে শুরু করে, ধাপে ধাপে জটিল ধারণা গড়ে তোলার। তিনি স্থান-কালের বিন্দুগুলোকে সংখ্যার চতুষ্টয় হিসেবে সংজ্ঞায়িত করে, তার ওপর গুণাবলি (যেমন রং) বসানোর একটা পদ্ধতি প্রস্তাব করেন — এমনভাবে, যাতে অভিজ্ঞতার সাথে সবচেয়ে "সরল" জগৎ মেলে (least action নীতি)।</p>
+        <div class="warn">
+          <span class="w-label">তবু ব্যর্থতা</span>
+          কার্নাপ নিজেই স্বীকার করেছিলেন এটা ছিল অসম্পূর্ণ। বিশেষত, "কোনো গুণ q বিন্দু x,y,z,t-তে আছে" — এই ধরনের বাক্যকে খাঁটি sense-data ভাষায় পুরোপুরি অনুবাদ করা যায়নি। 'is at' (আছে) সম্পর্কটাই থেকে গেছে একটা অ-সংজ্ঞায়িত সংযোজক হিসেবে। পরে কার্নাপ নিজেই এই radical অনুবাদযোগ্যতার দাবি ছেড়ে দেন।
+        </div>
+      </div></div>
+    </div>
+
+    <h3 class="sub">সূক্ষ্ম রূপে Reductionism এখনও টিকে আছে</h3>
+    <p>কোয়াইন বলেন, radical reductionism ব্যর্থ হলেও এর একটা সূক্ষ্ম সংস্করণ এখনও দর্শনে রয়ে গেছে — এই ধারণা যে, <strong>প্রতিটি বাক্য একা একা</strong>, নিজের একটা নির্দিষ্ট অভিজ্ঞতার পরিসীমা নিয়ে, সত্যতা যাচাই বা খণ্ডন করতে পারে। কোয়াইনের প্রতি-প্রস্তাব:</p>
+
+    <div class="key-point">"আমাদের বিবৃতিগুলো বহির্জগতের সাথে মুখোমুখি হয় একা একা নয়, বরং একটা সমবেত দল হিসেবে (a corporate body)।"</div>
+
+    <p>আর এখানেই কোয়াইন দেখান — দুটো ডগমা আসলে একে অপরকে ধরে রেখেছে। যদি ধরে নেওয়া যায় যে প্রতিটি বাক্য একা একা যাচাই করা যায়, তাহলে স্বাভাবিকভাবেই এমন একটা সীমাস্থ বাক্যের কথাও ভাবা যায় যেটা "যা-ই হোক না কেন" যাচাই হয়ে যায় — সেটাই তো analytic! তাই দুই ডগমা আসলে একই শিকড় থেকে গজানো।</p>
+  </section>
+
+  <!-- ================= CHAPTER 6 — SIGNATURE ================= -->
+  <section id="ch6">
+    <div class="kicker"><div class="num">৬</div><span class="tag">Section VI</span></div>
+    <h2 class="title">Empiricism Without the Dogmas — বিশ্বাসের জাল</h2>
+
+    <p class="lead">তাহলে ডগমা দুটো ছাড়া অভিজ্ঞতাবাদ কেমন দেখতে হবে? কোয়াইন এখানে তাঁর বিখ্যাত রূপক দেন — আমাদের সমস্ত জ্ঞান ও বিশ্বাস মিলে একটা <strong>মনুষ্যনির্মিত কাপড় (man-made fabric)</strong>, যা শুধু <em class="term">প্রান্তে (periphery)</em> গিয়ে অভিজ্ঞতাকে স্পর্শ করে।</p>
+
+    <div class="steps">
+      <div class="step">
+        <h5>Field of Force — বলক্ষেত্র রূপক</h5>
+        <p>পুরো বিজ্ঞানকে ভাবা যায় একটা বলক্ষেত্রের (field of force) মতো, যার সীমানাগুলো অভিজ্ঞতা দিয়ে নির্ধারিত। প্রান্তে যদি অভিজ্ঞতার সাথে সংঘাত হয় (recalcitrant experience), তাহলে ভেতরের দিকেও সমন্বয় করতে হয় — কারণ বাক্যগুলো যৌক্তিকভাবে একে অপরের সাথে জড়িত।</p>
+      </div>
+      <div class="step">
+        <h5>Underdetermination — কোনটা বদলাবে তা নির্ধারিত নয়</h5>
+        <p>কোনো একটা বিরুদ্ধ অভিজ্ঞতা এলে, জালের ঠিক কোন সুতো বদলাতে হবে তা আগে থেকে ঠিক করা নেই — অনেক বিকল্প উপায় থাকে সমন্বয় করার। আমরা সাধারণত <em class="term">সবচেয়ে কম বিঘ্ন</em> ঘটায় এমন পথ বেছে নিই — রক্ষণশীলতা ও সরলতার নীতি মেনে।</p>
+      </div>
+      <div class="step">
+        <h5>কোনো বাক্যই সংশোধনের ঊর্ধ্বে নয়</h5>
+        <p>এমনকি যুক্তির নিয়মও (যেমন excluded middle — "হয় এ, নয় এ নয়") বদলানো যেতে পারে চরম প্রয়োজনে — যেমন কোয়ান্টাম বলবিদ্যায় প্রস্তাব করা হয়েছিল। উল্টোদিকে, প্রান্তের কাছের একটা বাক্যকেও চরম জেদ করে সত্য রাখা যায়, অন্য জায়গায় সমন্বয় করে (যেমন — এটা নিছক দৃষ্টিভ্রম বলে চালিয়ে দেওয়া)।</p>
+      </div>
+      <div class="step">
+        <h5>বস্তু (Physical Objects) — উপযোগী কল্পকাহিনি</h5>
+        <p>কোয়াইন এমনকি ভৌত বস্তুকেও বলেন — এক ধরনের সাংস্কৃতিক <em class="term">posit</em> (স্বীকৃতি), হোমারের দেবতাদের মতোই জ্ঞানতাত্ত্বিকভাবে একই স্তরের কল্পনা — শুধু পার্থক্য এই যে, এই কল্পনাটা অভিজ্ঞতাকে সংগঠিত করতে বেশি কার্যকর প্রমাণিত হয়েছে। ঠিক যেমন মূলদ সংখ্যার (rational numbers) হিসাব সহজ করতে আমরা অমূলদ সংখ্যা (irrational numbers) কল্পনা করে নিই — যদিও বাস্তবে "প্রয়োজন" শুধু মূলদ সংখ্যাই।</p>
+      </div>
+    </div>
+
+    <div class="web-wrap">
+      <div class="web-hint">নিচের যেকোনো <b>প্রান্তের (নীল)</b> বিন্দুতে ক্লিক করে দেখুন — একটা "বিরুদ্ধ অভিজ্ঞতা" কীভাবে পুরো জালের ভেতর দিয়ে তরঙ্গ তুলে কেন্দ্রের দিকে ছড়ায়।</div>
+      <svg id="webSvg" viewBox="0 0 600 460"></svg>
+    </div>
+
+    <div class="key-point">"কোনো নির্দিষ্ট অভিজ্ঞতা জালের ভেতরের কোনো নির্দিষ্ট বাক্যের সাথে সরাসরি বাঁধা নেই — শুধু গোটা ক্ষেত্রের ভারসাম্যের মাধ্যমে পরোক্ষভাবে জড়িত। যে বাক্য অভিজ্ঞতার যত কাছে, সেটাই তত সহজে বদলায়; যেটা কেন্দ্রে (যুক্তি, গণিত), সেটা বদলাতে হয় সবচেয়ে কম।"</div>
+  </section>
+
+  <!-- ================= LEGACY ================= -->
+  <section id="legacy">
+    <div class="kicker"><div class="num">✦</div><span class="tag">তাৎপর্য</span></div>
+    <h2 class="title">এই প্রবন্ধ কেন এত গুরুত্বপূর্ণ?</h2>
+    <p class="lead">"Two Dogmas of Empiricism" বিশ শতকের দর্শনে একটা বাঁক-বদল ঘটিয়েছিল। এটা যৌক্তিক দৃষ্টবাদ (logical positivism)-এর মূল ভিত্তিতেই আঘাত করেছিল — এবং তার প্রভাব আজও দর্শনের অনেক শাখায় অনুভূত হয়।</p>
+
+    <div class="legacy-grid">
+      <div class="legacy-item">
+        <h5>Confirmation Holism</h5>
+        <p>বাক্য একা একা নয়, দলবেঁধে অভিজ্ঞতার মুখোমুখি হয় — এই ধারণাকে বলা হয় <em class="term">confirmation holism</em>, যা পরবর্তীতে পিয়ের দুহেম-এর নামের সাথে জুড়ে "Duhem–Quine thesis" নামে পরিচিত।</p>
+      </div>
+      <div class="legacy-item">
+        <h5>অধিবিদ্যা ও বিজ্ঞানের মধ্যে সীমারেখা মুছে যাওয়া</h5>
+        <p>যদি analytic/synthetic ভাগ না থাকে, তাহলে অধিবিদ্যক (metaphysical) প্রশ্ন আর প্রাকৃতিক বিজ্ঞানের প্রশ্নের মধ্যেও কোনো তীক্ষ্ণ সীমারেখা থাকে না — দুটোই একই স্কেলে, শুধু মাত্রার পার্থক্য।</p>
+      </div>
+      <div class="legacy-item">
+        <h5>Naturalized Epistemology-র পথ</h5>
+        <p>জ্ঞানকে খাঁটি যুক্তি দিয়ে "ভিত্তি" দেওয়ার (foundationalist) প্রকল্প ছেড়ে, কোয়াইন জ্ঞানতত্ত্বকেই বিজ্ঞানের একটা অংশ হিসেবে দেখার পথ খুলে দেন — যা পরে তাঁর "Naturalized Epistemology" প্রবন্ধে পূর্ণতা পায়।</p>
+      </div>
+      <div class="legacy-item">
+        <h5>প্রতিক্রিয়া ও বিতর্ক</h5>
+        <p>এই প্রবন্ধ সর্বজনস্বীকৃত নয় — গ্রাইস ও স্ট্রসনের মতো দার্শনিকরা analytic/synthetic ভাগের পক্ষে যুক্তি দিয়েছেন। তবু, ভাগটা যে নিরঙ্কুশ ও স্বতঃসিদ্ধ নয় — এই সন্দেহ বীজ কোয়াইন স্থায়ীভাবে বপন করে দিয়েছিলেন।</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fline"></div>
+    <div class="credit"><b>নিজামউদ্দিন</b>, দর্শন বিভাগ, বিশ্ব ভারতী।</div>
+    <div class="sub">সূত্র: W. V. O. Quine, "Two Dogmas of Empiricism," The Philosophical Review 60 (1951)</div>
+  </footer>
+</div>
+
+<script>
+// ---------- reveal-on-scroll ----------
+const secs = document.querySelectorAll('section:not(.hero)');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); } });
+},{threshold:.12});
+secs.forEach(s=>io.observe(s));
+
+// ---------- accordion ----------
+function toggleAcc(head){
+  const acc = head.parentElement;
+  const wasOpen = acc.classList.contains('open');
+  acc.classList.toggle('open', !wasOpen);
+}
+
+// ---------- hero threads ----------
+(function(){
+  const svg = document.getElementById('heroThreads');
+  const W = window.innerWidth, H = window.innerHeight;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const cx = W/2, cy = H/2 - 40;
+  const n = 26;
+  let html = '';
+  for(let i=0;i<n;i++){
+    const angle = (i/n)*Math.PI*2;
+    const r = 160 + Math.random()*260;
+    const x = cx + Math.cos(angle)*r;
+    const y = cy + Math.sin(angle)*r*0.6;
+    const delay = (Math.random()*1.6).toFixed(2);
+    html += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" style="animation-delay:${delay}s"></line>`;
+    html += `<circle cx="${x}" cy="${y}" r="${2+Math.random()*2}" style="animation-delay:${(parseFloat(delay)+0.6).toFixed(2)}s"></circle>`;
+  }
+  html += `<circle cx="${cx}" cy="${cy}" r="4" style="animation-delay:0s"></circle>`;
+  svg.innerHTML = html;
+})();
+
+// ---------- background subtle weave ----------
+(function(){
+  const canvas = document.getElementById('bgCanvas');
+  const ctx = canvas.getContext('2d');
+  function resize(){ canvas.width = window.innerWidth; canvas.height = document.body.scrollHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  const pts = [];
+  const count = 40;
+  for(let i=0;i<count;i++){
+    pts.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, vx:(Math.random()-.5)*.15, vy:(Math.random()-.5)*.15});
+  }
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.strokeStyle = 'rgba(94,157,168,0.06)';
+    for(let i=0;i<pts.length;i++){
+      const p = pts[i];
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0||p.x>canvas.width) p.vx*=-1;
+      if(p.y<0||p.y>canvas.height) p.vy*=-1;
+      for(let j=i+1;j<pts.length;j++){
+        const q = pts[j];
+        const d = Math.hypot(p.x-q.x, p.y-q.y);
+        if(d<160){
+          ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ---------- web of belief interactive ----------
+(function(){
+  const svg = document.getElementById('webSvg');
+  const W = 600, H = 460, cx = 300, cy = 230;
+  const nodes = [];
+  const edges = [];
+
+  // center node (logic laws)
+  nodes.push({id:0, x:cx, y:cy, r:14, label:'যুক্তির নিয়ম', type:'center'});
+
+  // middle ring (math / theory)
+  const midLabels = ['গণিত','পদার্থবিজ্ঞানের তত্ত্ব','জীববিজ্ঞানের সূত্র','ভূগোলের ধারণা','ইতিহাসের তথ্য','প্রত্নবিদ্যা'];
+  const midCount = midLabels.length;
+  for(let i=0;i<midCount;i++){
+    const a = (i/midCount)*Math.PI*2 - Math.PI/2;
+    const x = cx + Math.cos(a)*95, y = cy + Math.sin(a)*95;
+    nodes.push({id:nodes.length, x, y, r:10, label:midLabels[i], type:'mid'});
+    edges.push([0, nodes.length-1]);
+  }
+
+  // periphery ring (empirical statements)
+  const periLabels = ['এলম স্ট্রিটে ইটের বাড়ি','কোনো সেন্টর নেই','আকাশ আজ মেঘলা','জলের স্ফুটনাঙ্ক ১০০°','চাঁদ পৃথিবীর চারদিকে ঘোরে','বাজারে দাম বেড়েছে','পাখি উড়ে যাচ্ছে','নদীর জল ঠান্ডা'];
+  const periCount = periLabels.length;
+  for(let i=0;i<periCount;i++){
+    const a = (i/periCount)*Math.PI*2 - Math.PI/2 + 0.18;
+    const x = cx + Math.cos(a)*190, y = cy + Math.sin(a)*190*0.92;
+    const nid = nodes.length;
+    nodes.push({id:nid, x, y, r:8, label:periLabels[i], type:'periphery'});
+    // connect each periphery node to nearest mid node
+    const nearestMid = 1 + (i % midCount);
+    edges.push([nearestMid, nid]);
+  }
+  // a few cross links among mid nodes for web texture
+  edges.push([1,3]); edges.push([2,5]); edges.push([4,6]);
+
+  function nid(i){ return 'n'+i; }
+
+  let svgHtml = '';
+  edges.forEach(([a,b],idx)=>{
+    const A = nodes[a], B = nodes[b];
+    svgHtml += `<path class="edge" id="e${idx}" d="M${A.x},${A.y} L${B.x},${B.y}"></path>`;
+  });
+  nodes.forEach(n=>{
+    svgHtml += `<g class="node ${n.type}" id="${nid(n.id)}" data-id="${n.id}">
+      <circle cx="${n.x}" cy="${n.y}" r="${n.r}"></circle>
+      <text x="${n.x}" y="${n.y - n.r - 6}" text-anchor="middle">${n.label}</text>
+    </g>`;
+  });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = svgHtml;
+
+  // build adjacency
+  const adj = {};
+  nodes.forEach(n=>adj[n.id]=[]);
+  edges.forEach(([a,b])=>{ adj[a].push(b); adj[b].push(a); });
+
+  function bfsPath(start){
+    // returns distance map from start to node 0 (center) via BFS, and path
+    const visited = {start:true};
+    const prev = {};
+    const queue = [start];
+    visited[start]=true;
+    while(queue.length){
+      const cur = queue.shift();
+      if(cur===0) break;
+      adj[cur].forEach(nb=>{
+        if(!visited[nb]){ visited[nb]=true; prev[nb]=cur; queue.push(nb); }
+      });
+    }
+    // reconstruct path from start to 0
+    let path=[0];
+    let c=0;
+    if(!(0 in prev) && start!==0){ return [start,0]; }
+    while(c!==start){
+      // walk backward using prev map built from start's BFS tree (rooted at start)
+      break;
+    }
+    return null;
+  }
+
+  // simpler: BFS from clicked node, get distances to all nodes, then for center path use direct BFS tree
+  function bfsFrom(start){
+    const dist = {}; const prev = {};
+    dist[start]=0;
+    const queue=[start];
+    while(queue.length){
+      const cur = queue.shift();
+      adj[cur].forEach(nb=>{
+        if(!(nb in dist)){ dist[nb]=dist[cur]+1; prev[nb]=cur; queue.push(nb); }
+      });
+    }
+    return {dist, prev};
+  }
+
+  document.querySelectorAll('#webSvg .node.periphery').forEach(g=>{
+    g.addEventListener('click', ()=>{
+      const start = parseInt(g.getAttribute('data-id'));
+      const {dist, prev} = bfsFrom(start);
+      // clear previous
+      document.querySelectorAll('#webSvg .node').forEach(el=>el.classList.remove('active','lit'));
+      document.querySelectorAll('#webSvg .edge').forEach(el=>el.classList.remove('pulse'));
+
+      g.classList.add('active');
+
+      // path to center
+      let path = [0];
+      let c = 0;
+      while(c!==start){
+        c = prev[c];
+        path.push(c);
+      }
+      path.reverse(); // start -> ... -> 0
+
+      path.forEach((node,i)=>{
+        setTimeout(()=>{
+          const el = document.getElementById(nid(node));
+          if(el && node!==start) el.classList.add('lit');
+          if(i>0){
+            const a=path[i-1], b=path[i];
+            const eIdx = edges.findIndex(([x,y])=> (x===a&&y===b)||(x===b&&y===a));
+            if(eIdx>-1){
+              const eEl = document.getElementById('e'+eIdx);
+              if(eEl) eEl.classList.add('pulse');
+            }
+          }
+        }, i*260);
+      });
+
+      // fade out after a while
+      setTimeout(()=>{
+        document.querySelectorAll('#webSvg .node').forEach(el=>el.classList.remove('active','lit'));
+        document.querySelectorAll('#webSvg .edge').forEach(el=>el.classList.remove('pulse'));
+      }, path.length*260 + 2200);
+    });
+  });
+})();
+</script>
+</body>
+</html>

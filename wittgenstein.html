@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>উইটগেনস্টাইনের বিশ্লেষণধর্মী দর্শন</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --primary:#FF6B6B; --secondary:#4ECDC4; --accent:#FFE66D; --dark:#2C3E50; --light:#F7F9FC; --purple:#9B59B6; --orange:#E67E22; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Noto Sans Bengali',sans-serif; background:linear-gradient(135deg,#667eea,#764ba2); min-height:100vh; overflow-x:hidden; }
+.particles { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; overflow:hidden; }
+.particle { position:absolute; border-radius:50%; opacity:0.3; animation:float 15s infinite ease-in-out; }
+@keyframes float { 0%,100%{transform:translateY(0) rotate(0deg);opacity:0.3;} 50%{transform:translateY(-100px) rotate(180deg);opacity:0.6;} }
+.container { max-width:1100px; margin:0 auto; padding:20px; position:relative; z-index:1; }
+.header { text-align:center; padding:60px 20px; margin-bottom:40px; }
+.header h1 { font-size:3.2em; font-weight:800; color:white; text-shadow:3px 3px 6px rgba(0,0,0,0.3); animation:glow 2s ease-in-out infinite alternate; margin-bottom:15px; line-height:1.3; }
+.header .subtitle { font-size:1.6em; color:var(--accent); font-weight:600; animation:fadeInUp 1.5s ease-out; }
+.header .author-badge { display:inline-block; margin-top:25px; padding:12px 35px; background:rgba(255,255,255,0.15); backdrop-filter:blur(10px); border-radius:50px; color:white; font-size:1.1em; border:2px solid rgba(255,255,255,0.3); animation:pulse 2s infinite; }
+@keyframes glow { from{text-shadow:3px 3px 6px rgba(0,0,0,0.3),0 0 20px rgba(255,230,109,0.3);} to{text-shadow:3px 3px 6px rgba(0,0,0,0.3),0 0 40px rgba(255,230,109,0.6);} }
+@keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
+@keyframes fadeInUp { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} }
+.chapter { background:rgba(255,255,255,0.95); border-radius:25px; margin-bottom:50px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,0.2); animation:fadeInUp 1s ease-out; transition:transform 0.3s ease; }
+.chapter:hover { transform:translateY(-5px); }
+.chapter-header { padding:35px 40px; color:white; position:relative; overflow:hidden; }
+.chapter-header::before { content:''; position:absolute; top:-50%; right:-20%; width:300px; height:300px; border-radius:50%; background:rgba(255,255,255,0.1); animation:rotate 20s linear infinite; }
+@keyframes rotate { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+.chapter-number { display:inline-block; width:55px; height:55px; background:rgba(255,255,255,0.25); border-radius:50%; text-align:center; line-height:55px; font-size:1.8em; font-weight:800; margin-bottom:15px; animation:bounce 2s infinite; }
+@keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+.chapter-header h2 { font-size:2em; font-weight:700; margin-bottom:8px; }
+.chapter-header .chapter-title-en { font-size:1em; opacity:0.8; font-weight:400; }
+.chapter-body { padding:40px; }
+.ch1 .chapter-header { background:linear-gradient(135deg,#FF6B6B,#EE5A5A); }
+.ch2 .chapter-header { background:linear-gradient(135deg,#4ECDC4,#44B3AB); }
+.ch3 .chapter-header { background:linear-gradient(135deg,#9B59B6,#8E44AD); }
+.ch4 .chapter-header { background:linear-gradient(135deg,#E67E22,#D35400); }
+.section { margin-bottom:35px; padding:25px; border-radius:18px; background:var(--light); border-left:5px solid; transition:all 0.3s ease; }
+.section:hover { transform:translateX(5px); box-shadow:0 5px 20px rgba(0,0,0,0.1); }
+.ch1 .section { border-left-color:var(--primary); }
+.ch2 .section { border-left-color:var(--secondary); }
+.ch3 .section { border-left-color:var(--purple); }
+.ch4 .section { border-left-color:var(--orange); }
+.section-title { font-size:1.4em; font-weight:700; margin-bottom:15px; display:flex; align-items:center; gap:10px; }
+.section-icon { font-size:1.5em; }
+.section p,.section li { font-size:1.15em; line-height:2; color:#333; text-align:justify; }
+.section ul { padding-left:25px; margin-top:10px; }
+.section li { margin-bottom:10px; }
+.concept-box { background:linear-gradient(135deg,#fff9e6,#fff3cd); border:2px dashed #f0c040; border-radius:15px; padding:25px; margin:20px 0; position:relative; }
+.concept-box::before { content:'💡 মূল ধারণা'; position:absolute; top:-14px; left:20px; background:#f0c040; color:white; padding:3px 15px; border-radius:20px; font-weight:700; font-size:0.9em; }
+.concept-box p { font-size:1.15em; line-height:2; color:#5a4a00; }
+.example-box { background:linear-gradient(135deg,#e8f5e9,#c8e6c9); border:2px solid #4CAF50; border-radius:15px; padding:25px; margin:20px 0; position:relative; }
+.example-box::before { content:'📌 উদাহরণ'; position:absolute; top:-14px; left:20px; background:#4CAF50; color:white; padding:3px 15px; border-radius:20px; font-weight:700; font-size:0.9em; }
+.example-box p,.example-box li { font-size:1.15em; line-height:2; color:#1b5e20; }
+.example-box ul { padding-left:25px; }
+.quote-box { background:linear-gradient(135deg,#e3f2fd,#bbdefb); border-left:5px solid #2196F3; border-radius:0 15px 15px 0; padding:25px 30px; margin:25px 0; font-style:italic; position:relative; }
+.quote-box::before { content:'"'; font-size:4em; color:#2196F3; position:absolute; top:-10px; left:15px; opacity:0.3; font-family:Georgia,serif; }
+.quote-box p { font-size:1.2em; line-height:2; color:#0d47a1; padding-left:30px; }
+.quote-author { text-align:right; font-weight:700; color:#1565C0; margin-top:10px; font-size:1em; }
+.compare-table { width:100%; border-collapse:separate; border-spacing:0; margin:25px 0; border-radius:15px; overflow:hidden; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+.compare-table th { background:linear-gradient(135deg,#667eea,#764ba2); color:white; padding:18px; font-size:1.1em; font-weight:700; }
+.compare-table td { padding:18px; font-size:1.1em; line-height:1.8; border-bottom:1px solid #e0e0e0; }
+.compare-table tr:nth-child(even) { background:#f8f9ff; }
+.compare-table tr:hover { background:#eef1ff; }
+.highlight { background:linear-gradient(180deg,transparent 60%,#FFE66D 60%); padding:0 4px; font-weight:600; }
+.highlight-red { background:linear-gradient(180deg,transparent 60%,#FFCDD2 60%); padding:0 4px; font-weight:600; color:#c62828; }
+.highlight-green { background:linear-gradient(180deg,transparent 60%,#C8E6C9 60%); padding:0 4px; font-weight:600; color:#2e7d32; }
+.flow-diagram { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; margin:30px 0; padding:20px; }
+.flow-box { background:linear-gradient(135deg,#667eea,#764ba2); color:white; padding:15px 25px; border-radius:12px; font-weight:700; font-size:1em; text-align:center; box-shadow:0 5px 15px rgba(102,126,234,0.4); animation:fadeInUp 0.5s ease-out; }
+.flow-arrow { font-size:2em; color:#667eea; animation:bounce 1s infinite; }
+.footer { text-align:center; padding:50px 20px; background:rgba(255,255,255,0.1); backdrop-filter:blur(10px); border-radius:25px; margin-top:40px; border:2px solid rgba(255,255,255,0.2); }
+.footer h3 { font-size:2em; color:white; margin-bottom:15px; text-shadow:2px 2px 4px rgba(0,0,0,0.3); }
+.footer p { font-size:1.3em; color:var(--accent); font-weight:600; }
+.footer .dept { font-size:1.1em; color:rgba(255,255,255,0.8); margin-top:10px; }
+.scroll-top { position:fixed; bottom:30px; right:30px; width:55px; height:55px; background:linear-gradient(135deg,#FF6B6B,#EE5A5A); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-size:1.5em; cursor:pointer; box-shadow:0 5px 20px rgba(255,107,107,0.4); transition:all 0.3s ease; z-index:100; border:none; }
+.scroll-top:hover { transform:translateY(-5px) scale(1.1); }
+@media(max-width:768px){ .header h1{font-size:2em;} .header .subtitle{font-size:1.2em;} .chapter-header h2{font-size:1.5em;} .chapter-body{padding:20px;} .section{padding:15px;} .section p,.section li{font-size:1em;} }
+.animate-on-scroll { opacity:0; transform:translateY(30px); transition:all 0.8s ease-out; }
+.animate-on-scroll.visible { opacity:1; transform:translateY(0); }
+.custom-list { counter-reset:item; list-style:none; padding-left:0; }
+.custom-list li { counter-increment:item; margin-bottom:15px; padding-left:50px; position:relative; }
+.custom-list li::before { content:counter(item); position:absolute; left:0; top:0; width:35px; height:35px; background:linear-gradient(135deg,#667eea,#764ba2); color:white; border-radius:50%; text-align:center; line-height:35px; font-weight:700; font-size:0.9em; }
+.mind-map { background:linear-gradient(135deg,#f3e5f5,#e1bee7); border-radius:20px; padding:30px; margin:25px 0; text-align:center; }
+.mind-map h4 { font-size:1.3em; color:#6a1b9a; margin-bottom:20px; }
+.mind-map .center-node { display:inline-block; background:linear-gradient(135deg,#9C27B0,#7B1FA2); color:white; padding:15px 30px; border-radius:50px; font-weight:700; font-size:1.1em; margin-bottom:20px; box-shadow:0 5px 20px rgba(156,39,176,0.4); }
+.mind-map .branches { display:flex; flex-wrap:wrap; justify-content:center; gap:15px; }
+.mind-map .branch { background:white; padding:12px 20px; border-radius:25px; font-weight:600; color:#6a1b9a; box-shadow:0 3px 10px rgba(0,0,0,0.1); border:2px solid #ce93d8; }
+.tip-box { background:linear-gradient(135deg,#e8eaf6,#c5cae9); border:2px solid #3F51B5; border-radius:15px; padding:25px; margin:20px 0; position:relative; }
+.tip-box::before { content:'✨ মনে রাখবে'; position:absolute; top:-14px; left:20px; background:#3F51B5; color:white; padding:3px 15px; border-radius:20px; font-weight:700; font-size:0.9em; }
+.tip-box p { font-size:1.15em; line-height:2; color:#1a237e; }
+</style>
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<div class="container">
+<div class="header">
+<h1>🔮 উইটগেনস্টাইনের বিশ্লেষণধর্মী দর্শন</h1>
+<div class="subtitle">পরবর্তী উইটগেনস্টাইনের মৌলিক ধারণাসমূহ</div>
+<div class="author-badge">📚 বিশ্লেষণধর্মী দর্শন (Analytic Philosophy)</div>
+</div>
+
+<!-- ==================== CHAPTER 1 ==================== -->
+<div class="chapter ch1 animate-on-scroll">
+<div class="chapter-header">
+<div class="chapter-number">১</div>
+<h2>দার্শনিক সমস্যার প্রকৃতি ও কারণ</h2>
+<div class="chapter-title-en">Nature and Cause of Philosophical Problems</div>
+</div>
+<div class="chapter-body">
+
+<div class="section">
+<div class="section-title"><span class="section-icon">🤔</span>দার্শনিক সমস্যা কী?</div>
+<p>পরবর্তী উইটগেনস্টাইনের মতে, <span class="highlight">দর্শন শুরু হয় গভীর বিভ্রান্তি থেকে</span>। তিনি দার্শনিক বিভ্রান্তিকে মানসিক রোগের (mental illness) সাথে তুলনা করেছেন। একজন দার্শনিক অবশ্যম্ভাবীভাবে বিভ্রান্তির এক দুঃখজনক অবস্থায় পড়ে যান। যখন একজন ব্যক্তি দার্শনিকভাবে চিন্তা করেন, তখন তিনি বিভ্রান্ত হন।</p>
+<div class="concept-box">
+<p><strong>দার্শনিক সমস্যার রূপ:</strong> "I do not know my way about" — আমি আমার পথ জানি না। দার্শনিক সমস্যার বৈশিষ্ট্যকে "মানসিক ক্র্যাম্প" (mental cramp) বা "আমাদের চিন্তার একটি গিঁট" (a knot in our thinking) হিসেবে বর্ণনা করা হয়েছে। একজন দার্শনিককে মাছির সাথে তুলনা করা হয়েছে যে মাছি মাকড়সার জালে আটকা পড়েছে — ঠিক তেমনি দার্শনিকও ভাষার জালে আটকা পড়েন।</p>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title"><span class="section-icon">🔍</span>দার্শনিক সমস্যার কারণসমূহ</div>
+<p>উইটগেনস্টাইন দার্শনিক বিভ্রান্তির বেশ কয়েকটি ভিন্ন উৎস চিহ্নিত করেছেন:</p>
+<div class="mind-map">
+<h4>🎯 দার্শনিক বিভ্রান্তির মূল কারণসমূহ</h4>
+<div class="center-node">দার্শনিক বিভ্রান্তি</div>
+<div class="branches">
+<div class="branch">🗣️ ভাষার বিভ্রান্তিকর বৈশিষ্ট্য</div>
+<div class="branch">🧠 ভাষা সম্পর্কে ভুল ধারণা</div>
+<div class="branch">⚡ একত্বের তীব্র আকাঙ্ক্ষা</div>
+<div class="branch">🎭 শব্দের সমান দৃশ্যমানতা</div>
+</div>
+</div>
+<ul class="custom-list">
+<li><strong>ভাষার বিভ্রান্তিকর বৈশিষ্ট্য:</strong> শব্দের সমান বাহ্যিক রূপ আমাদের বিভ্রান্ত করে। যখন আমরা শব্দ শুনি বা লেখায় দেখি, তাদের সবার বাহ্যিক রূপ একই রকম দেখায়। কিন্তু তাদের প্রয়োগ, কার্যাবলী ও ব্যবহার আমাদের কাছে স্পষ্টভাবে উপস্থাপিত হয় না। শুধু ব্যক্তিগত শব্দ নয়, বাক্যগুলোও একে অপরের সাথে মিলে যায়। এই মিলের কারণে আমরা মনে করি সব শব্দ ও বাক্য একইভাবে একই উদ্দেশ্যে ব্যবহৃত হয়।</li>
+<li><strong>একত্বের আকাঙ্ক্ষা (Craving for Unity):</strong> আমাদের মধ্যে একত্বের তীব্র আকাঙ্ক্ষা থাকে, যা আমাদের তাড়াতাড়ি সাধারণীকরণ করতে প্ররোচিত করে। আমরা ধরে নিই যে সব শব্দই নাম এবং সব বাক্যের কাজ হলো তথ্য বর্ণনা করা। কিন্তু যখন আমরা বাস্তব পরিস্থিতিতে দেখি, তখন আমাদের তত্ত্ব বাস্তবতার সাথে মেলে না এবং আমরা বিভ্রান্ত হই।</li>
+</ul>
+</div>
+
+<div class="section">
+<div class="section-title"><span class="section-icon">📖</span>উদাহরণ দিয়ে বুঝি</div>
+<div class="example-box">
+<p><strong>উদাহরণ ১ — "সময়" (Time):</strong></p>
+<ul>
+<li>আমরা লক্ষ্য করি যে "টেবিল", "চেয়ার" ইত্যাদি নাম নির্দিষ্ট প্রকারের সত্তাকে নির্দেশ করে।</li>
+<li>তাই আমরা ধরে নিই "সময়" (time) শব্দটিও কোনো সত্তার নাম — হয়তো নদীর মতো কোনো অদৃশ্য মাধ্যম।</li>
+<li>আমরা চেষ্টা করি এটাকে টেবিল-চেয়ারের মতো "ধরে রাখতে"।</li>
+<li>কিন্তু যখন এভাবে ধরার চেষ্টা করি, তখন আমরা অবাক ও বিভ্রান্ত হই!</li>
+</ul>
+</div>
+<div class="example-box">
+<p><strong>উদাহরণ ২ — সাধারণ নাম (Common Names):</strong></p>
+<ul>
+<li>আমরা দেখি "জন", "সক্রেটিস" ইত্যাদি ব্যক্তিগত নাম ভিন্ন ভিন্ন বস্তুকে নির্দেশ করে।</li>
+<li>তাই আমরা ধরে নিই "টেবিল", "চেয়ার" ইত্যাদি সাধারণ নামও ভিন্ন ভিন্ন "সার" (essence)-কে নির্দেশ করে, যা প্রতিটি ব্যক্তিতে একই রকম উপস্থিত।</li>
+<li>কিন্তু বাস্তব অভিজ্ঞতায় আমরা এমন কোনো "সার" খুঁজে পাই না!</li>
+<li>ফলে আমরা বিভ্রান্ত হই।</li>
+</ul>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title"><span class="section-icon">🎯</span>দার্শনিক চিন্তার লক্ষ্য</div>
+<div class="flow-diagram">
+<div class="flow-box">🤒 বুদ্ধিবৃত্তিক রোগ</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">💊 চিকিৎসা</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">😊 সুস্থ বোধ</div>
+</div>
+<p>উইটগেনস্টাইন দার্শনিক চিন্তাকে <span class="highlight-red">চিকিৎসামূলক কার্যকলাপের (therapeutic activity)</span> সাথে তুলনা করেছেন। এটি বুদ্ধিবৃত্তিক রোগে শুরু হয় এবং এর প্রয়োজন সুস্থতা। এর লক্ষ্য হলো বোধগম্যতার রোগ নিরাময় করা। দর্শন গভীর বিভ্রান্তিতে শুরু হয় এবং ধাঁধা দূর করাকে লক্ষ্য রাখে।</p>
+<div class="quote-box">
+<p>"দর্শন হলো আমাদের বুদ্ধিবৃত্তিক বুদ্ধিকে ভাষার মাধ্যমে মোহগ্রস্ত করার বিরুদ্ধে যুদ্ধ।"</p>
+<div class="quote-author">— লুডভিগ উইটগেনস্টাইন</div>
+</div>
+<div class="tip-box">
+<p><strong>সারসংক্ষেপ:</strong> দার্শনিক সমস্যা আসলে ভাষার বিভ্রান্তিকর বৈশিষ্ট্যের কারণে সৃষ্ট "মানসিক ক্র্যাম্প"। দর্শনের কাজ হলো এই বিভ্রান্তি দূর করে বুদ্ধিকে মুক্ত করা — ঠিক যেমন একজন ডাক্তার রোগীকে সুস্থ করে তোলেন।</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ==================== CHAPTER 2 ==================== -->
+<div class="chapter ch2 animate-on-scroll">
+<div class="chapter-header">
+<div class="chapter-number">২</div>
+<h2>দার্শনিক পদ্ধতি: ভাষার ব্যবহারের বর্ণনা</h2>
+<div class="chapter-title-en">Philosophical Method: Description of Use of Language</div>
+</div>
+<div class="chapter-body">
+
+<div class="section">
+<div class="section-title"><span class="section-icon">🔧</span>দার্শনিক পদ্ধতির মৌলিক ধারণা</div>
+<p>উইটগেনস্টাইন কোনো সাধারণ নিয়মের সেট প্রতিষ্ঠা করেননি যা প্রতিটি দার্শনিক সমস্যা সমাধানের জন্য অনুসরণ করতে হবে। তিনি বলেছেন: <span class="highlight-green">"কোনো দার্শনিক পদ্ধতি নেই, যদিও বিভিন্ন পদ্ধতি আছে, যেমন বিভিন্ন থেরাপি।"</span> তবু তিনি ভাষার ব্যবহারের বর্ণনার উপর জোর দিয়েছেন।</p>
+<div class="concept-box">
+<p><strong>মূল নীতি:</strong> দার্শনিক বিভ্রান্তি সমাধানের জন্য আমাদের ভাষার ব্যবহারের সাবধানী বর্ণনায় নিজেদের নিয়োজিত করতে হবে। দর্শন কিছু ব্যাখ্যা করে না, বিশ্লেষণ করে না — এটি কেবল বর্ণনা করে। "দর্শন সবকিছু আমাদের সামনে রাখে, এবং কিছু ব্যাখ্যা করে না বা অনুমান করে না।" দার্শনিক আমাদের ভাষার সাধারণ তথ্য সামনে রাখেন এবং এমনভাবে সাজান যাতে আমরা ভাষার ব্যবহারের একটি স্পষ্ট সামগ্রিক দৃষ্টিভঙ্গি পাই।</p>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title"><span class="section-icon">🎮</span>ভাষা-খেলা (Language-Game) কী?</div>
+<p>ভাষা-খেলা (Language-game) হলো নির্দিষ্ট ভাষিক প্রকাশের ব্যবহার এবং সেই প্রকাশের সাথে সাধারণত সংযুক্ত কিছু অ-ভাষিক কার্যাবলী ও আচরণের সমষ্টি। উদাহরণস্বরূপ, আদেশ দেওয়া এবং তা মান্য করা।</p>
+<div class="example-box">
+<p><strong>ভাষা-খেলার বৈশিষ্ট্য:</strong></p>
+<ul>
+<li>ভাষা-খেলা (ভাষার ব্যবহার ও সংযুক্ত আচরণ) মৌলিকভাবে একটি <strong>সর্বজনীন বিষয় (public affair)</strong>।</li>
+<li>আমাদের ব্যক্তিগত মানসিক অবস্থা ভাষা-খেলায় কোনো ভূমিকা রাখে না।</li>
+<li>কিছুই গোপন নেই এবং সবকিছু আমাদের সামনে উন্মুক্ত।</li>
+<li>তাই কিছুই "খনন" (excavate) করার নেই!</li>
+</ul>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title"><span class="section-icon">🚫</span>দার্শনিকদের ভুল পদ্ধতি</div>
+<p>দর্শনের কাজ কেবল বর্ণনামূলক হওয়ায়, ভাষার ব্যবহার ব্যাখ্যা করা দার্শনিকদের কাজ নয়। কারণ ব্যাখ্যার চেষ্টায় দার্শনিকরা প্রায়শই অদ্ভুত ধরনের সত্তা (যেমন "সময়"-এর সত্তা) প্রবর্তন করেন।</p>
+<div class="example-box">
+<p><strong>"সময়" সমস্যার সমাধান:</strong></p>
+<ul>
+<li><strong>ভুল পদ্ধতি:</strong> "সময়" শব্দটিকে বাস্তব পরিস্থিতি থেকে বিচ্ছিন্ন করে শুধু "সময় কী?" জিজ্ঞাসা করা।</li>
+<li><strong>সঠিক পদ্ধতি:</strong> ভবিষ্যতে কোনো সময়ে অ্যাপয়েন্টমেন্ট নেওয়ার সময় কী জড়িত তা বর্ণনা করা, ঘড়িতে সময় কীভাবে পরিমাপ করা হয় তা দেখানো, ট্রেনের জন্য অপেক্ষা করার সময় সময় ধীরে যায় এবং ভালো বই পড়ার সময় দ্রুত যায় — এসব বর্ণনা করা।</li>
+<li><strong>ফলাফল:</strong> যখন আমরা বাস্তব পরিস্থিতিতে দেখি, তখন কোনো বিভ্রান্তি হয় না!</li>
+</ul>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title"><span class="section-icon">👨‍👩‍👧</span>"পারিবারিক সাদৃশ্য" (Family Resemblance)</div>
+<p>আমরা দেখি যে "জন", "সক্রেটিস" ইত্যাদি ব্যক্তিগত নাম ভিন্ন ভিন্ন বস্তুকে নির্দেশ করে। তাই আমরা ধরে নিই "টেবিল", "চেয়ার" ইত্যাদি সাধারণ নামও ভিন্ন ভিন্ন "সার" (essence)-কে নির্দেশ করে। কিন্তু বাস্তবে এমন কোনো "সার" খুঁজে পাওয়া যায় না!</p>
+<div class="concept-box">
+<p><strong>সমাধান — পারিবারিক সাদৃশ্য:</strong> বিভ্রান্তি দূর হয় যখন আমরা বর্ণনা করি যে কীভাবে আমরা একটি সাধারণ নাম প্রয়োগ করি — কোনো সত্তার গোষ্ঠীর মধ্যে বিদ্যমান <span class="highlight">"পারিবারিক সাদৃশ্য" (family resemblances)</span>-এর ভিত্তিতে। একই পরিবারের সদস্যদের মতো — সবাই একই রকম দেখতে নয়, কিন্তু বিভিন্ন বৈশিষ্ট্যের মাধ্যমে একে অপরের সাথে মিল রয়েছে।</p>
+</div>
+<div class="example-box">
+<p><strong>পারিবারিক সাদৃশ্যের উদাহরণ:</strong></p>
+<ul>
+<li><strong>খেলা (Games):</strong> ক্রিকেট, দাবা, কার্ড, লুকোচুরি — সবাই "খেলা"। কিন্তু কোনো এক "সার" বা সাধারণ বৈশিষ্ট্য নেই যা সব খেলায় আছে। তবু তারা একে অপরের সাথে "পারিবারিক সাদৃশ্য" বজায় রাখে।</li>
+<li><strong>সংখ্যা (Numbers):</strong> ১, ২, ৩... — প্রতিটি সংখ্যার মধ্যে কোনো এক "সার" নেই, কিন্তু তারা একে অপরের সাথে সম্পর্কিত।</li>
+</ul>
+</div>
+</div>
+
+<div class="tip-box">
+<p><strong>সারসংক্ষেপ:</strong> দার্শনিক পদ্ধতি হলো ভাষার ব্যবহারের বর্ণনা — কোনো তত্ত্ব গঠন নয়। যখন আমরা শব্দগুলোকে তাদের বাস্তব "ভাষা-খেলার" প্রসঙ্গে দেখি, তখন বিভ্রান্তি নিজেই দূর হয়ে যায়।</p>
+</div>
+</div>
+</div>
+
+<!-- ==================== CHAPTER 3 ==================== -->
+<div class="chapter ch3 animate-on-scroll">
+<div class="chapter-header">
+<div class="chapter-number">৩</div>
+<h2>ভাষা-খেলা (Language-Game)</h2>
+<div class="chapter-title-en">Language-Game: A Detailed Study</div>
+</div>
+<div class="chapter-body">
+
+<div class="section">
+<div class="section-title"><span class="section-icon">🎲</span>ভাষা-খেলার ধারণা</div>
+<p>উইটগেনস্টাইন শব্দের ব্যবহারকে খেলা খেলার সাথে তুলনা করেছেন। তার মতে, ভাষা ব্যবহার করা হলো ভাষা-খেলা খেলা। খেলা খেলার সাথে ভাষা ব্যবহারের মধ্যে বেশ কয়েকটি তুলনীয় দিক রয়েছে:</p>
+<table class="compare-table">
+<tr><th>খেলা (Game)</th><th>ভাষা (Language)</th></tr>
+<tr><td>নির্দিষ্ট কার্যকলাপে নিযুক্ত হওয়া</td><td>নির্দিষ্ট ভাষিক কার্যকলাপে নিযুক্ত হওয়া</td></tr>
+<tr><td>বিভিন্ন দক্ষতা ও যোগ্যতা প্রদর্শন</td><td>বিভিন্ন ভাষিক দক্ষতা প্রদর্শন</td></tr>
+<tr><td>নিয়ম অনুসরণ করা</td><td>ভাষিক নিয়ম অনুসরণ করা</td></t
